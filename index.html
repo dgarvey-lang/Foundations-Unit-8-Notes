@@ -12,7 +12,7 @@
 --bg:light-dark(#f3f5f8,#0d141d);--card:light-dark(#fff,#152131);--ink:light-dark(#1d1d1f,#e8eef6);--soft:light-dark(#555,#a9b6c6);
 --navy:light-dark(#1f3a5f,#8fb4e3);--band:#1f3a5f;--tint:light-dark(#eef3f9,#1b2b40);--gray:light-dark(#f4f4f4,#1a2637);--line:light-dark(#d9dee5,#2a3a50);
 --ok:light-dark(#1e7d32,#6fd08a);--okbg:light-dark(#e7f5ea,#13301c);--bad:light-dark(#c62828,#ff8a80);--badbg:light-dark(#fdecec,#3a1717);
---warn:light-dark(#fff7e0,#30280f);--hlbg:light-dark(#fff4c7,#3a3110);--blue:light-dark(#1a73e8,#7fb2ff);--green:light-dark(#2e7d32,#7ccf82);--red:light-dark(#c62828,#ff8a80)}
+--warn:light-dark(#fff7e0,#30280f);--hlbg:light-dark(#fff4c7,#3a3110);--blue:light-dark(#0b3d91,#7fb2ff);--green:light-dark(#1b5e20,#7ccf82);--red:light-dark(#b71c1c,#ff8a80)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Lexend',system-ui,sans-serif;overflow-x:clip;padding-bottom:150px}
@@ -102,7 +102,8 @@ table.xy th{background:var(--gray)}
 table.xy td.nt{border:0;text-align:left;font-size:14px;color:var(--navy)}
 table.xy .in{width:3.4em}
 svg.graph{max-width:100%;height:auto}
-svg .gl{stroke:var(--line);stroke-width:1}svg .ax{stroke:var(--ink);stroke-width:1.5}svg .tk{font-size:10px;fill:var(--soft)}
+svg .gl{stroke:light-dark(#a3a9b1,#4d5d73);stroke-width:1}svg .ax{stroke:var(--ink);stroke-width:2.2}svg .tk{font-size:10px;fill:var(--ink);font-weight:600}
+.mxb{display:flex;gap:14px;align-items:center;border:1.5px solid var(--green);border-radius:10px;padding:10px 14px;margin:12px 0}.mxb>div:first-child{flex:1}.mxb ol{margin:4px 0 4px 18px;padding:0}
 .keyonly{display:none}.keyonly.on{display:inline}
 .cmp{border-radius:12px;padding:12px;text-align:center;border:2px solid}
 .cmp.lin{border-color:var(--green)}.cmp.exp{border-color:var(--blue)}.cmp.dec{border-color:var(--red)}
@@ -327,9 +328,9 @@ function graph({xmin=-10,xmax=10,ymin=-10,ymax=10,w=260,h=260,curves=[],pts=[],s
   let c='';
   if(aos!==null)c+=`<line x1="${sx(aos)}" y1="0" x2="${sx(aos)}" y2="${h}" stroke="var(--red)" stroke-width="1.8" stroke-dasharray="6 4"/>`;
   for(const cv of curves){let d='',pen=false;for(let i=0;i<=600;i++){const x=xmin+(xmax-xmin)*i/600,y=cv.f(x);if(!isFinite(y)||y>ymax+.3||y<ymin-.3){pen=false;continue}d+=`${pen?'L':'M'}${sx(x).toFixed(1)},${sy(y).toFixed(1)} `;pen=true}
-    c+=`<path d="${d}" fill="none" stroke="${cv.color||color}" stroke-width="2.5"/>`;}
+    c+=`<path d="${d}" fill="none" stroke="${cv.color||color}" stroke-width="3.4"/>`;}
   for(const [x,y] of pts)c+=`<circle cx="${sx(x)}" cy="${sy(y)}" r="4" fill="${color}"/>`;
-  for(const [x,y] of sols)c+=`<circle cx="${sx(x)}" cy="${sy(y)}" r="8" fill="none" stroke="var(--red)" stroke-width="2.4"/>`;
+  for(const [x,y] of sols)c+=`<circle cx="${sx(x)}" cy="${sy(y)}" r="8" fill="none" stroke="var(--red)" stroke-width="3"/>`;
   return `<svg class="graph" width="${w}" height="${h}" viewBox="-2 -2 ${w+4} ${h+4}" role="img" aria-label="graph">${g}<g class="${hide?'keyonly':''}">${c}</g></svg>`;
 }
 const table=(xs,ys,notes)=>`<table class="xy"><tr><th>x</th><th>y</th>${notes?'<th class="nt" style="background:none;border:0"></th>':''}</tr>${xs.map((x,i)=>`<tr><td>${x}</td><td>${ys[i]}</td>${notes?`<td class="nt">${notes[i]??''}</td>`:''}</tr>`).join('')}</table>`;
@@ -349,17 +350,25 @@ const feats=({h,k,mm,inc,dec,refl,hs,vs})=>lns(
   lab('Increasing',chs(LR,inc)+' <span class="why" style="white-space:nowrap">of the vertex</span>'),lab('Decreasing',chs(LR,dec)+' <span class="why" style="white-space:nowrap">of the vertex</span>'),
   lab('Reflection?',chs(YN,refl)),lab('Horizontal shift',chs(LR,hs[0])+' '+T(`{${hs[1]}}`)+' units'),lab('Vertical shift',chs(UD,vs[0])+' '+T(`{${vs[1]}}`)+' units'));
 const withGraph=(left,g,note='The graph appears when your answers are right.')=>`<div class="two" style="align-items:center;width:100%"><div>${left}</div><div style="text-align:center">${g}${note?`<div class="why">${note}</div>`:''}</div></div>`;
-const pattern=()=>{const cols=['#1a73e8','#2e7d32','#c62828'];let s='';
+const sumPattern=()=>{const X=x=>80+x*22,Y=y=>112-y*11;let s='';
+  for(let x=-3;x<=3;x++)s+=`<line x1="${X(x)}" y1="${Y(10)}" x2="${X(x)}" y2="${Y(0)}" class="gl"/>`;
+  for(let y=0;y<=10;y++)s+=`<line x1="${X(-3.4)}" y1="${Y(y)}" x2="${X(3.4)}" y2="${Y(y)}" class="gl"/>`;
+  s+=`<path d="M${X(-3.2)},${Y(10.24)} ${Array.from({length:65},(_,i)=>{const x=-3.2+i*.1;return `L${X(x).toFixed(1)},${Y(x*x).toFixed(1)}`}).join(' ')}" fill="none" stroke="currentColor" stroke-opacity=".5" stroke-width="1.6" stroke-dasharray="4 3"/>`;
+  const cols=['var(--blue)','var(--green)','var(--red)'];
+  [[3,9],[2,4],[1,1]].forEach(([o,u])=>{const c=cols[o-1];s+=`<path d="M${X(0)},${Y(0)} H${X(o)} V${Y(u)}" fill="none" stroke="${c}" stroke-width="3"/><circle cx="${X(o)}" cy="${Y(u)}" r="4" fill="${c}"/><circle cx="${X(-o)}" cy="${Y(u)}" r="4" fill="${c}"/>`});
+  s+=`<circle cx="${X(0)}" cy="${Y(0)}" r="5" fill="currentColor"/><text x="${X(0)}" y="${Y(0)+15}" font-size="11" text-anchor="middle" fill="currentColor">vertex</text>`;
+  return `<svg width="160" height="132" viewBox="0 0 160 132" style="flex:none" role="img" aria-label="Pattern from the vertex: over 1 up 1, over 2 up 4, over 3 up 9, on both sides">${s}</svg>`};
+const pattern=()=>{const cols=['var(--blue)','var(--green)','var(--red)'];let s='';
   [[1,1],[2,4],[3,9]].forEach(([o,u],i)=>{const x0=8+[0,50,118][i],y0=150,x1=x0+o*18,y1=y0-u*13,c=cols[i];
-    s+=`<circle cx="${x0}" cy="${y0}" r="4" fill="currentColor"/><path d="M${x0},${y0} H${x1} V${y1}" fill="none" stroke="${c}" stroke-width="2.2"/><circle cx="${x1}" cy="${y1}" r="3.5" fill="${c}"/>`+
+    s+=`<circle cx="${x0}" cy="${y0}" r="4" fill="currentColor"/><path d="M${x0},${y0} H${x1} V${y1}" fill="none" stroke="${c}" stroke-width="3"/><circle cx="${x1}" cy="${y1}" r="3.5" fill="${c}"/>`+
       `<text x="${(x0+x1)/2}" y="${y0+15}" font-size="11.5" text-anchor="middle" fill="${c}">over ${o}</text><text x="${x1+4}" y="${(y0+y1)/2+4}" font-size="11.5" fill="${c}">up ${u}</text>`});
   return `<svg width="215" height="172" viewBox="0 0 215 172" role="img" aria-label="Perfect squares pattern: over 1 up 1, over 2 up 4, over 3 up 9">${s}</svg>`};
 const updown=()=>`<svg width="440" height="104" viewBox="0 0 440 104" style="max-width:100%;height:auto" font-size="12.5" role="img" aria-label="Opens up: decreasing then increasing, vertex is a min. Opens down: increasing then decreasing, vertex is a max.">
-  <path d="M70,8 Q110,136 150,8" fill="none" stroke="#1a73e8" stroke-width="2.4"/><circle cx="110" cy="72" r="4" fill="currentColor"/>
-  <text x="118" y="88" fill="currentColor">min</text><text x="62" y="56" text-anchor="end" fill="#c62828">Dec. ↘</text><text x="158" y="56" fill="#2e7d32">↗ Inc.</text>
-  <path d="M290,96 Q330,-32 370,96" fill="none" stroke="#c62828" stroke-width="2.4"/><circle cx="330" cy="32" r="4" fill="currentColor"/>
-  <text x="338" y="24" fill="currentColor">max</text><text x="282" y="60" text-anchor="end" fill="#2e7d32">Inc. ↗</text><text x="378" y="60" fill="#c62828">↘ Dec.</text></svg>`;
-const GR='#2e7d32';
+  <path d="M70,8 Q110,136 150,8" fill="none" stroke="var(--blue)" stroke-width="3.2"/><circle cx="110" cy="72" r="4" fill="currentColor"/>
+  <text x="118" y="88" fill="currentColor">min</text><text x="62" y="56" text-anchor="end" fill="var(--red)">Dec. ↘</text><text x="158" y="56" fill="var(--green)">↗ Inc.</text>
+  <path d="M290,96 Q330,-32 370,96" fill="none" stroke="var(--red)" stroke-width="3.2"/><circle cx="330" cy="32" r="4" fill="currentColor"/>
+  <text x="338" y="24" fill="currentColor">max</text><text x="282" y="60" text-anchor="end" fill="var(--green)">Inc. ↗</text><text x="378" y="60" fill="var(--red)">↘ Dec.</text></svg>`;
+const GR='var(--green)';
 
 /* ---------- slides ---------- */
 const S=[];
@@ -483,7 +492,7 @@ add('graphing','8.1','Graphing in vertex form',`
  <li>Find and plot the <b>vertex (h, k)</b>.</li>
  <li>Draw the <b>axis of symmetry</b> as a dashed line, x = h.</li>
  <li>Look at <b>a</b>: opens up or down?</li>
- <li>Use the <b>perfect squares pattern</b> to plot more points: from the vertex, over 1 up 1, over 2 up 4. Do both sides. (a negative? Go <b>down</b>.)</li>
+ <li>Use the <b>perfect squares pattern</b> to plot more points: from the vertex, over 1 up 1, over 2 up 4, over 3 up 9. Do both sides. (a negative? Go <b>down</b>.)</li>
  <li>Plot at least <b>5 points</b>, then draw the parabola.</li>
 </ol>
 <div class="patbox b" data-b="2"><div class="why"><b>Perfect squares pattern</b></div>${pattern()}</div></div>
@@ -520,25 +529,33 @@ add('solutions','8.2','Systems with quadratics',`
  <tr class="b" data-b="2"><td>VUX</td><td>x = # <span class="why">Vertical line, undefined slope</span></td></tr>
  <tr class="b" data-b="3"><td>Quadratic</td><td>${T('y = a(x − h)^2 + k')} <span class="why">parabola, vertex (h, k)</span></td></tr>
 </table>
-${rule('A <b>solution</b> is a point (x, y) on <u>both</u> graphs.','','Look for where the graphs <b>cross</b> (intersect). There can be 0, 1, or 2 solutions.',4)}
+<div class="mxb b" data-b="4"><div><b>Quick reminder: graphing y = mx + b</b><ol>
+ <li>Plot <b>b</b> on the y-axis. That's your start point (0, b).</li>
+ <li>Use the slope <b>m = rise/run</b>: rise (up if +, down if −), then run right.</li>
+ <li>Repeat to get another point. Draw the line with a ruler.</li></ol>
+ <span class="why">Example: y = 2x − 1 → start at (0, −1), up 2, right 1.</span></div>
+ ${graph({xmin:-4,xmax:4,ymin:-4,ymax:4,w:150,h:150,every:2,curves:[{f:x=>2*x-1,color:GR}],pts:[[0,-1],[1,1],[2,3]]})}</div>
+${rule('A <b>solution</b> is a point (x, y) on <u>both</u> graphs.','','Look for where the graphs <b>cross</b> (intersect). There can be 0, 1, or 2 solutions.',5)}
 ${watch(`<div class="two" style="align-items:center"><div>
-<div class="pt b" data-b="5">${T('y = x^2 − 6')} and y = x</div>
-${step(1,'Find where they cross','2 crossing points',6)}${step(2,'Read each point','(−2, −2) and (3, 3)',7)}${res('2 solutions: (−2, −2), (3, 3)',8)}</div>
-<div class="b" data-b="5" style="text-align:center">${graph({xmin:-5,xmax:5,ymin:-7,ymax:5,w:230,h:270,every:1,curves:[{f:x=>x*x-6},{f:x=>x,color:GR}],sols:[[-2,-2],[3,3]]})}</div></div>`)}
+<div class="pt b" data-b="6">${T('y = x^2 − 5')} and y = x − 3</div>
+${step(1,'Graph the line','b = −3, slope 1: up 1, right 1',7)}${step(2,'Find where they cross','2 crossing points',8)}${step(3,'Read each point','(−1, −4) and (2, −1)',9)}${res('2 solutions: (−1, −4), (2, −1)',10)}</div>
+<div class="b" data-b="6" style="text-align:center">${graph({xmin:-5,xmax:5,ymin:-7,ymax:5,w:230,h:270,every:1,curves:[{f:x=>x*x-5},{f:x=>x-3,color:GR}],pts:[[0,-3],[1,-2]],sols:[[-1,-4],[2,-1]]})}</div></div>`)}
 ${turn([
  idp(1,sm({curves:[{f:x=>(x-1)**2+2},{f:()=>2,color:GR}]}),'pts:(1,2)','1','The line just touches the parabola at its vertex. Count the grid lines from the origin.'),
- idp(2,sm({curves:[{f:x=>x*x+1},{f:x=>-x*x+3,color:GR}]}),'pts:(-1,2),(1,2)','2','Two parabolas can cross too. Both crossing points are 2 up.'),
+ idp(2,sm({curves:[{f:x=>-x*x+3},{f:x=>x+1,color:GR}]}),'pts:(-2,-1),(1,2)','2','The line crosses the parabola twice. One point is below the x-axis, one is above it.'),
  idp(3,sm({xmin:-2,xmax:6,curves:[{f:x=>x*x-6*x+5},{f:x=>-x+1,color:GR}]}),'pts:(1,0),(4,-3)','2','One crossing is on the x-axis. The other is 3 below it.'),
  idp(4,sm({curves:[{f:x=>x*x+2},{f:()=>-2,color:GR}]}),'no solution|none|no solutions','0','Do the graphs ever cross? If not, type no solution.')],'Your Turn: find the solutions')}`,[
 {s:"Lesson 8.2. Systems of equations with quadratics. First, a quick review of the equations we'll see."},
 {b:1,s:"Slope-intercept form is y equals m x plus b. m is the slope, rise over run, and b is the y-intercept."},
 {b:2,s:"Remember HOY and VUX. y equals a number is a horizontal line with zero slope. x equals a number is a vertical line with undefined slope."},
 {b:3,s:"And quadratics in vertex form make a parabola with vertex h comma k."},
-{b:4,s:"A system is two or more equations. A solution is a point that's on both graphs, so look for where the graphs cross. There can be zero, one, or two solutions."},
-{b:5,s:"Here's y equals x squared minus 6, and y equals x."},
-{b:6,s:"Step 1. Find where they cross. They cross in 2 places."},
-{b:7,s:"Step 2. Read each point. Negative 2, negative 2, and 3, 3."},
-{b:8,s:"So this system has 2 solutions."},
+{b:4,s:"Quick reminder of how to graph y equals m x plus b. Plot b on the y-axis. Then use the slope, rise over run. Go up if it's positive, down if it's negative, then run to the right. Do it again to get another point, and draw the line with a ruler. For y equals 2 x minus 1, start at zero, negative 1, then go up 2 and right 1."},
+{b:5,s:"A system is two or more equations. A solution is a point that's on both graphs, so look for where the graphs cross. There can be zero, one, or two solutions."},
+{b:6,s:"Here's y equals x squared minus 5, and y equals x minus 3."},
+{b:7,s:"Step 1. Graph the line. b is negative 3, so start at zero, negative 3. The slope is 1, so go up 1 and right 1."},
+{b:8,s:"Step 2. Find where they cross. They cross in 2 places."},
+{b:9,s:"Step 3. Read each point. Negative 1, negative 4, and 2, negative 1."},
+{b:10,s:"So this system has 2 solutions."},
 {s:"Your turn. For each graph, count the solutions and write them as points. Put commas between points. If they never cross, type no solution."}]);
 
 SID='p82b';
@@ -584,7 +601,7 @@ add('summary','★','Unit 8 summary',`
  <div class="cmp exp b" data-b="1" style="text-align:left"><div class="ch1">Vertex form</div><p>${T('y = a(x − h)^2 + k')}<br><b>Vertex</b> = (h, k). h: <b>opposite</b> sign. k: <b>same</b> sign.<br>${T('y = −(x + 4)^2 + 1')} → vertex (−4, 1)</p></div>
  <div class="cmp exp b" data-b="2" style="text-align:left"><div class="ch1">The a value</div><p><b>a +</b> → opens up → vertex is a <b>min</b><br><b>a −</b> → opens down → vertex is a <b>max</b> (reflected)</p></div>
  <div class="cmp exp b" data-b="3" style="text-align:left"><div class="ch1">Reading a parabola</div><p><b>Axis of symmetry:</b> x = h<br><b>Increasing / decreasing:</b> read left to right; left or right of the vertex<br><b>Shifts:</b> h left/right, k up/down</p></div>
- <div class="cmp exp b" data-b="4" style="text-align:left"><div class="ch1">Graphing</div><p>Vertex → axis → up or down → pattern<br>Over 1 up 1, over 2 up 4 (both sides)<br>Plot at least 5 points.</p></div>
+ <div class="cmp exp b" data-b="4" style="text-align:left"><div class="ch1">Graphing</div><p>Vertex → axis → up or down → pattern</p><div style="display:flex;gap:10px;align-items:center">${sumPattern()}<p><b style="color:var(--blue)">Over 1, up 1</b><br><b style="color:var(--green)">Over 2, up 4</b><br><b style="color:var(--red)">Over 3, up 9</b><br><span class="why">From the vertex, both sides. Plot at least 5 points.</span></p></div></div>
 </div>
 <div class="box watch b" data-b="5"><div class="tag">Systems with quadratics</div>
  <div class="order" style="background:none;border:0;padding:0">
@@ -596,7 +613,7 @@ add('summary','★','Unit 8 summary',`
 {b:1,s:"Vertex form is y equals a, times x minus h, squared, plus k. The vertex is h comma k. Use the opposite sign for h and the same sign for k."},
 {b:2,s:"If a is positive, it opens up and the vertex is a minimum. If a is negative, it opens down and the vertex is a maximum."},
 {b:3,s:"The axis of symmetry is x equals h. Read increasing and decreasing from left to right. h shifts the graph left or right, and k shifts it up or down."},
-{b:4,s:"To graph, plot the vertex, draw the axis, check which way it opens, then use the pattern: over 1 up 1, over 2 up 4."},
+{b:4,s:"To graph, plot the vertex, draw the axis, check which way it opens, then use the pattern from the vertex: over 1 up 1, over 2 up 4, over 3 up 9. Do both sides."},
 {b:5,s:"For systems, identify each equation, graph both on one grid, and the solutions are where they cross."},
 {s:"That's Unit 8. Press Next to finish and send your score."}]);
 

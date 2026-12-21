@@ -48,7 +48,7 @@ const choices = (opts, correct) =>
 // curves: [{ f, color, dash }]; pts: [[x, y]]; sols: [[x, y]] ringed intersection points;
 // aos: x-value of a dashed axis of symmetry; keyOnly: everything drawn on the grid shows only in the answer key
 function graph({ xmin = -10, xmax = 10, ymin = -10, ymax = 10, w = 250, h = 250, curves = [], pts = [], sols = [], aos = null,
-  color = '#1a73e8', keyOnly = false, labels = true, every = 2 }) {
+  color = '#0b3d91', keyOnly = false, labels = true, every = 2 }) {
   const sx = (x) => ((x - xmin) / (xmax - xmin)) * w;
   const sy = (y) => h - ((y - ymin) / (ymax - ymin)) * h;
   let g = '';
@@ -61,7 +61,7 @@ function graph({ xmin = -10, xmax = 10, ymin = -10, ymax = 10, w = 250, h = 250,
     for (let y = ymin; y <= ymax; y++) if (y !== 0 && y % every === 0) g += `<text x="${sx(0) - 4}" y="${sy(y) + 3}" class="tk" text-anchor="end">${y}</text>`;
   }
   let c = '';
-  if (aos !== null) c += `<line x1="${sx(aos)}" y1="0" x2="${sx(aos)}" y2="${h}" stroke="#c62828" stroke-width="1.8" stroke-dasharray="6 4"/>`;
+  if (aos !== null) c += `<line x1="${sx(aos)}" y1="0" x2="${sx(aos)}" y2="${h}" stroke="#b71c1c" stroke-width="2.4" stroke-dasharray="6 4"/>`;
   for (const cv of curves) {
     let d = '';
     let pen = false;
@@ -72,10 +72,10 @@ function graph({ xmin = -10, xmax = 10, ymin = -10, ymax = 10, w = 250, h = 250,
       d += `${pen ? 'L' : 'M'}${sx(x).toFixed(1)},${sy(y).toFixed(1)} `;
       pen = true;
     }
-    c += `<path d="${d}" fill="none" stroke="${cv.color || color}" stroke-width="2.4"/>`;
+    c += `<path d="${d}" fill="none" stroke="${cv.color || color}" stroke-width="3.4"/>`;
   }
-  for (const [x, y] of pts) c += `<circle cx="${sx(x)}" cy="${sy(y)}" r="3.6" fill="${color}"/>`;
-  for (const [x, y] of sols) c += `<circle cx="${sx(x)}" cy="${sy(y)}" r="7" fill="none" stroke="#c62828" stroke-width="2.2"/>`;
+  for (const [x, y] of pts) c += `<circle cx="${sx(x)}" cy="${sy(y)}" r="4.4" fill="${color}"/>`;
+  for (const [x, y] of sols) c += `<circle cx="${sx(x)}" cy="${sy(y)}" r="7.5" fill="none" stroke="#b71c1c" stroke-width="3"/>`;
   return `<svg class="graph" width="${w}" height="${h}" viewBox="-2 -2 ${w + 4} ${h + 4}">${g}<g class="${keyOnly ? 'keyonly' : ''}">${c}</g></svg>`;
 }
 
@@ -132,22 +132,39 @@ function idProb(num, g, sol, count) {
 // perfect squares pattern: over 1 up 1, over 2 up 4, over 3 up 9
 const pattern = (sc = 1) => {
   // three separate L-shaped moves, each starting at a vertex dot
-  const cols = ['#1a73e8', '#2e7d32', '#c62828'];
+  const cols = ['#0b3d91', '#1b5e20', '#b71c1c'];
   let s = '';
   [[1, 1], [2, 4], [3, 9]].forEach(([o, u], i) => {
     const x0 = 8 + [0, 50, 118][i], y0 = 150, x1 = x0 + o * 18, y1 = y0 - u * 13, c = cols[i];
     s += `<circle cx="${x0}" cy="${y0}" r="4" fill="#1f3a5f"/>`;
-    s += `<path d="M${x0},${y0} H${x1} V${y1}" fill="none" stroke="${c}" stroke-width="2.2"/><circle cx="${x1}" cy="${y1}" r="3.5" fill="${c}"/>`;
+    s += `<path d="M${x0},${y0} H${x1} V${y1}" fill="none" stroke="${c}" stroke-width="3"/><circle cx="${x1}" cy="${y1}" r="3.5" fill="${c}"/>`;
     s += `<text x="${(x0 + x1) / 2}" y="${y0 + 15}" font-size="11.5" text-anchor="middle" fill="${c}">over ${o}</text>`;
     s += `<text x="${x1 + 4}" y="${(y0 + y1) / 2 + 4}" font-size="11.5" fill="${c}">up ${u}</text>`;
   });
   return `<svg width="${215 * sc}" height="${172 * sc}" viewBox="0 0 215 172" font-family="Lexend, sans-serif">${s}</svg>`;
 };
+// summary: the pattern drawn from a vertex, steps on the right, mirrored dots on the left
+const sumPattern = () => {
+  const cols = ['#0b3d91', '#1b5e20', '#b71c1c'];
+  const X = (x) => 80 + x * 22, Y = (y) => 112 - y * 11;
+  let s = `<path d="M${X(-3.2)},${Y(10.24)} ${Array.from({ length: 65 }, (_, i) => { const x = -3.2 + i * 0.1; return `L${X(x).toFixed(1)},${Y(x * x).toFixed(1)}`; }).join(' ')}" fill="none" stroke="#999" stroke-width="1.6" stroke-dasharray="4 3"/>`;
+  let g = '';
+  for (let x = -3; x <= 3; x++) g += `<line x1="${X(x)}" y1="${Y(10)}" x2="${X(x)}" y2="${Y(0)}" stroke="#bbb" stroke-width="1"/>`;
+  for (let y = 0; y <= 10; y++) g += `<line x1="${X(-3.4)}" y1="${Y(y)}" x2="${X(3.4)}" y2="${Y(y)}" stroke="#bbb" stroke-width="1"/>`;
+  s = g + s;
+  [[3, 9], [2, 4], [1, 1]].forEach(([o, u]) => {
+    const c = cols[o - 1];
+    s += `<path d="M${X(0)},${Y(0)} H${X(o)} V${Y(u)}" fill="none" stroke="${c}" stroke-width="3"/>`;
+    s += `<circle cx="${X(o)}" cy="${Y(u)}" r="4" fill="${c}"/><circle cx="${X(-o)}" cy="${Y(u)}" r="4" fill="${c}"/>`;
+  });
+  s += `<circle cx="${X(0)}" cy="${Y(0)}" r="5" fill="#000"/><text x="${X(0)}" y="${Y(0) + 15}" font-size="11" text-anchor="middle">vertex</text>`;
+  return `<svg width="160" height="132" viewBox="0 0 160 132" font-family="Lexend, sans-serif" style="flex:none">${s}</svg>`;
+};
 // little up / down parabolas with inc/dec labels
 const updown = () => `<svg width="440" height="104" viewBox="0 0 440 104" font-family="Lexend, sans-serif" font-size="12.5">
-  <path d="M70,8 Q110,136 150,8" fill="none" stroke="#1a73e8" stroke-width="2.4"/><circle cx="110" cy="72" r="4" fill="#1f3a5f"/>
+  <path d="M70,8 Q110,136 150,8" fill="none" stroke="#0b3d91" stroke-width="3.2"/><circle cx="110" cy="72" r="4" fill="#1f3a5f"/>
   <text x="118" y="88">min</text><text x="62" y="56" text-anchor="end" fill="#c62828">Dec. ↘</text><text x="158" y="56" fill="#2e7d32">↗ Inc.</text>
-  <path d="M290,96 Q330,-32 370,96" fill="none" stroke="#c62828" stroke-width="2.4"/><circle cx="330" cy="32" r="4" fill="#1f3a5f"/>
+  <path d="M290,96 Q330,-32 370,96" fill="none" stroke="#b71c1c" stroke-width="3.2"/><circle cx="330" cy="32" r="4" fill="#1f3a5f"/>
   <text x="338" y="24">max</text><text x="282" y="60" text-anchor="end" fill="#2e7d32">Inc. ↗</text><text x="378" y="60" fill="#c62828">↘ Dec.</text></svg>`;
 
 // ---------- pages ----------
@@ -296,7 +313,7 @@ ${header('8.1', 'Graphing in Vertex Form')}
     <li>Find and plot the <b>vertex (h, k)</b>.</li>
     <li>Draw the <b>axis of symmetry</b> as a dashed line, x = h.</li>
     <li>Look at <b>a</b>: opens up or down?</li>
-    <li>Use the <b>perfect squares pattern</b> to plot more points: from the vertex, go over 1, up 1; over 2, up 4. Do both sides. (a negative? Go <b>down</b>.)</li>
+    <li>Use the <b>perfect squares pattern</b> to plot more points: from the vertex, go over 1, up 1; over 2, up 4; over 3, up 9. Do both sides. (a negative? Go <b>down</b>.)</li>
     <li>Plot at least <b>5 points</b>, then draw the parabola.</li>
   </ol>
   <div class="patbox"><div class="small"><b>Perfect squares pattern</b></div>${pattern()}</div>
@@ -340,16 +357,29 @@ ${header('8.2', 'Systems of Equations with Quadratics')}
     <tr><td>VUX</td><td>x = # &nbsp;<span class="small">Vertical line, undefined slope</span></td></tr>
     <tr><td>Quadratic</td><td>y = a(x − h)${sq} + k &nbsp;<span class="small">parabola, vertex (h, k)</span></td></tr>
 </table>
+<div class="mxb">
+  <div>
+    <div class="mini-h">Quick reminder: graphing y = mx + b</div>
+    <div class="mxbsteps">
+      <div><span class="on">1</span>Plot <b>b</b> on the y-axis. That is your start point (0, b).</div>
+      <div><span class="on">2</span>Use the slope <b>m = rise/run</b>: rise (up if +, down if −), then run right.</div>
+      <div><span class="on">3</span>Repeat to get another point. Draw the line with a ruler.</div>
+    </div>
+    <div class="small">Example: y = 2x − 1 &rarr; start at (0, −1), up 2, right 1.</div>
+  </div>
+  ${graph({ xmin: -4, xmax: 4, ymin: -4, ymax: 4, w: 130, h: 130, every: 2, curves: [{ f: (x) => 2 * x - 1, color: '#1b5e20' }], pts: [[0, -1], [1, 1], [2, 3]] })}
+</div>
 ${rule('A <b>solution</b> is a point (x, y) on <u>both</u> graphs.', '', `<div class="why">Look for where the graphs <b>cross</b> (intersect). There can be 0, 1, or 2 solutions.</div>`)}
 ${watch(`
   <div class="wgrid2">
     <div>
-      <div class="prob-title">y = x${sq} − 6 &nbsp;and&nbsp; y = x</div>
-      ${step(1, 'Find where they cross', '2 crossing points')}
-      ${step(2, 'Read each point', '(−2, −2) and (3, 3)')}
-      ${result('2 solutions: (−2, −2), (3, 3)')}
+      <div class="prob-title">y = x${sq} − 5 &nbsp;and&nbsp; y = x − 3</div>
+      ${step(1, 'Graph the line', 'b = −3, slope 1: up 1, right 1')}
+      ${step(2, 'Find where they cross', '2 crossing points')}
+      ${step(3, 'Read each point', '(−1, −4) and (2, −1)')}
+      ${result('2 solutions: (−1, −4), (2, −1)')}
     </div>
-    ${graph({ xmin: -5, xmax: 5, ymin: -7, ymax: 5, w: 210, h: 230, every: 1, curves: [{ f: (x) => x * x - 6 }, { f: (x) => x, color: '#2e7d32' }], sols: [[-2, -2], [3, 3]] })}
+    ${graph({ xmin: -5, xmax: 5, ymin: -7, ymax: 5, w: 210, h: 230, every: 1, curves: [{ f: (x) => x * x - 5 }, { f: (x) => x - 3, color: '#1b5e20' }], pts: [[0, -3], [1, -2]], sols: [[-1, -4], [2, -1]] })}
   </div>
 `)}
 `);
@@ -358,10 +388,10 @@ pages.push(`
 ${header('8.2', 'Finding Solutions on a Graph')}
 <div class="note center">Find every point where the two graphs cross. Write each one as (x, y).</div>
 ${turn(`
-  ${idProb(1, sm({ curves: [{ f: (x) => (x - 1) ** 2 + 2 }, { f: () => 2, color: '#2e7d32' }] }), '(1, 2)', '1')}
-  ${idProb(2, sm({ curves: [{ f: (x) => x * x + 1 }, { f: (x) => -x * x + 3, color: '#2e7d32' }] }), '(−1, 2), (1, 2)', '2')}
-  ${idProb(3, sm({ xmin: -2, xmax: 6, curves: [{ f: (x) => x * x - 6 * x + 5 }, { f: (x) => -x + 1, color: '#2e7d32' }] }), '(1, 0), (4, −3)', '2')}
-  ${idProb(4, sm({ curves: [{ f: (x) => x * x + 2 }, { f: () => -2, color: '#2e7d32' }] }), 'no solution', '0')}
+  ${idProb(1, sm({ curves: [{ f: (x) => (x - 1) ** 2 + 2 }, { f: () => 2, color: '#1b5e20' }] }), '(1, 2)', '1')}
+  ${idProb(2, sm({ curves: [{ f: (x) => -x * x + 3 }, { f: (x) => x + 1, color: '#1b5e20' }] }), '(−2, −1), (1, 2)', '2')}
+  ${idProb(3, sm({ xmin: -2, xmax: 6, curves: [{ f: (x) => x * x - 6 * x + 5 }, { f: (x) => -x + 1, color: '#1b5e20' }] }), '(1, 0), (4, −3)', '2')}
+  ${idProb(4, sm({ curves: [{ f: (x) => x * x + 2 }, { f: () => -2, color: '#1b5e20' }] }), 'no solution', '0')}
 `, 4)}
 `);
 
@@ -384,7 +414,7 @@ ${watch(`
       ${step(4, 'Where do they cross?', 'circle the points')}
       ${result('(−2, −3) and (4, 9)')}
     </div>
-    ${graph({ w: 260, h: 260, curves: [{ f: (x) => x * x - 7 }, { f: (x) => 2 * x + 1, color: '#2e7d32' }], pts: [[0, -7], [-1, -6], [1, -6], [-2, -3], [2, -3], [-3, 2], [3, 2]], sols: [[-2, -3], [4, 9]] })}
+    ${graph({ w: 260, h: 260, curves: [{ f: (x) => x * x - 7 }, { f: (x) => 2 * x + 1, color: '#1b5e20' }], pts: [[0, -7], [-1, -6], [1, -6], [-2, -3], [2, -3], [-3, 2], [3, 2]], sols: [[-2, -3], [4, 9]] })}
   </div>
 `)}
 `);
@@ -400,12 +430,12 @@ ${watch(`
       ${step(2, 'y = −3 is a HOY', 'horizontal line through −3')}
       ${result('(0, −3) and (2, −3)')}
     </div>
-    ${graph({ w: 220, h: 220, aos: null, curves: [{ f: (x) => (x - 1) ** 2 - 4 }, { f: () => -3, color: '#2e7d32' }], pts: [[1, -4], [-1, 0], [3, 0]], sols: [[0, -3], [2, -3]] })}
+    ${graph({ w: 220, h: 220, aos: null, curves: [{ f: (x) => (x - 1) ** 2 - 4 }, { f: () => -3, color: '#1b5e20' }], pts: [[1, -4], [-1, 0], [3, 0]], sols: [[0, -3], [2, -3]] })}
   </div>
 `)}
 ${turn(`
   ${sysProb(1, 'y = −(x − 1)' + sq + ' + 7', 'y = −x + 2', '(−1, 3), (4, −2)',
-    graph({ w: 250, h: 250, curves: [{ f: (x) => -((x - 1) ** 2) + 7 }, { f: (x) => -x + 2, color: '#2e7d32' }], sols: [[-1, 3], [4, -2]], keyOnly: true }),
+    graph({ w: 250, h: 250, curves: [{ f: (x) => -((x - 1) ** 2) + 7 }, { f: (x) => -x + 2, color: '#1b5e20' }], sols: [[-1, 3], [4, -2]], keyOnly: true }),
     { w: 'Parabola: vertex (1, 7), opens down<br>Line: b = 2, slope −1 (down 1, right 1)' })}
 `, 1)}
 `);
@@ -415,10 +445,10 @@ pages.push(`
 ${header('8.2', 'Graphing Systems: More Practice')}
 ${turn(`
   ${sysProb(2, 'y = x' + sq + ' − 4', 'y = x + 2', '(−2, 0), (3, 5)',
-    graph({ w: 250, h: 250, curves: [{ f: (x) => x * x - 4 }, { f: (x) => x + 2, color: '#2e7d32' }], sols: [[-2, 0], [3, 5]], keyOnly: true }),
+    graph({ w: 250, h: 250, curves: [{ f: (x) => x * x - 4 }, { f: (x) => x + 2, color: '#1b5e20' }], sols: [[-2, 0], [3, 5]], keyOnly: true }),
     { w: 'Parabola: vertex (0, −4), opens up<br>Line: b = 2, slope 1' })}
   ${sysProb(3, 'y = −x' + sq + ' + 5', 'y = 1', '(−2, 1), (2, 1)',
-    graph({ w: 250, h: 250, curves: [{ f: (x) => -x * x + 5 }, { f: () => 1, color: '#2e7d32' }], sols: [[-2, 1], [2, 1]], keyOnly: true }),
+    graph({ w: 250, h: 250, curves: [{ f: (x) => -x * x + 5 }, { f: () => 1, color: '#1b5e20' }], sols: [[-2, 1], [2, 1]], keyOnly: true }),
     { w: 'Parabola: vertex (0, 5), opens down<br>y = 1: HOY, horizontal line' })}
 `, 1)}
 `);
@@ -448,8 +478,7 @@ ${header('8', 'Unit 8 Summary')}
   <div class="sbox">
     <div class="sh">Graphing</div>
     <p>Vertex &rarr; axis &rarr; up or down &rarr; pattern</p>
-    <p>Over 1, up 1 &nbsp;·&nbsp; over 2, up 4 &nbsp;(both sides)</p>
-    <p class="small">Plot at least 5 points, then draw a smooth U.</p>
+    <div class="sumpat">${sumPattern()}<div><p><b style="color:#0b3d91">Over 1, up 1</b><br><b style="color:#1b5e20">Over 2, up 4</b><br><b style="color:#b71c1c">Over 3, up 9</b></p><p class="small">From the vertex, both sides. (a negative? Go down.) Then draw a smooth U.</p></div></div>
   </div>
   <div class="sbox full">
     <div class="sh">Systems with quadratics</div>
@@ -468,6 +497,12 @@ ${header('8', 'Unit 8 Summary')}
 
 // ---------- styles ----------
 const css = `
+.mxb { display: flex; gap: 14px; align-items: center; border: 1.5px solid #1b5e20; background: #f1f8f1; border-radius: 10px; padding: 8px 12px; margin: 10px 0; }
+.mxb > div:first-child { flex: 1; }
+.mxbsteps { display: grid; gap: 3px; font-size: 14px; margin-bottom: 4px; }
+.sumpat { display: flex; gap: 8px; align-items: center; }
+.sumpat p { margin: 2px 0; }
+
 @import url('https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;600;700&family=Patrick+Hand&display=swap');
 @page { size: Letter; margin: 0; }
 * { box-sizing: border-box; }
@@ -574,9 +609,9 @@ table.xy .nt { border: none; text-align: left; font-size: 14.4px; color: #1f3a5f
 table.xy .nt .ans { font-size: 19.5px; }
 table.xy th.nt { background: none; }
 
-svg.graph .gl { stroke: #d6d6d6; stroke-width: 1; }
-svg.graph .ax { stroke: #333; stroke-width: 1.5; }
-svg.graph .tk { font-size: 10.3px; fill: #666; font-family: 'Lexend', sans-serif; }
+svg.graph .gl { stroke: #8f8f8f; stroke-width: 1; }
+svg.graph .ax { stroke: #000; stroke-width: 2.2; }
+svg.graph .tk { font-size: 10.3px; fill: #111; font-weight: 600; font-family: 'Lexend', sans-serif; }
 
 .sn-rules { display: flex; justify-content: center; gap: 22px; font-size: 14.9px; margin-top: 6px; }
 .steps3 { display: flex; justify-content: space-between; font-size: 14.9px; background: #f5f5f5; border-radius: 6px; padding: 6px 12px; }
