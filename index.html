@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit 8 Graphing Quadratics: narrated notes</title>
+<meta name="claude:search" content="Narrated, interactive algebra notes on graphing quadratics in vertex form and solving systems with quadratics, for students who missed class. Each page reads the lesson aloud, reveals worked examples step by step, then lets students check their answers.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f3f5f8,#0d141d);--card:light-dark(#fff,#152131);--ink:light-dark(#1d1d1f,#e8eef6);--soft:light-dark(#555,#a9b6c6);
+--navy:light-dark(#1f3a5f,#8fb4e3);--band:#1f3a5f;--tint:light-dark(#eef3f9,#1b2b40);--gray:light-dark(#f4f4f4,#1a2637);--line:light-dark(#d9dee5,#2a3a50);
+--ok:light-dark(#1e7d32,#6fd08a);--okbg:light-dark(#e7f5ea,#13301c);--bad:light-dark(#c62828,#ff8a80);--badbg:light-dark(#fdecec,#3a1717);
+--warn:light-dark(#fff7e0,#30280f);--hlbg:light-dark(#fff4c7,#3a3110);--blue:light-dark(#1a73e8,#7fb2ff);--green:light-dark(#2e7d32,#7ccf82);--red:light-dark(#c62828,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Lexend',system-ui,sans-serif;overflow-x:clip;padding-bottom:150px}
+button,input,select{font:inherit;color:inherit}
+sup{font-size:.68em;line-height:0}
+header{background:var(--band);color:#fff;padding:14px 16px 0}
+.hin{max-width:900px;margin:0 auto}
+.htop{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.course{font-size:13px;opacity:.85}
+h1{margin:2px 0 0;font-size:30px;line-height:1.1}
+.score{background:rgba(255,255,255,.14);border-radius:30px;padding:6px 14px;font-size:14px;white-space:nowrap}
+nav{display:flex;gap:6px;overflow-x:auto;padding:12px 0;scrollbar-width:thin}
+nav button{flex:none;border:0;border-radius:20px;padding:8px 12px;background:rgba(255,255,255,.12);color:#fff;font-size:13px;cursor:pointer;min-height:40px}
+nav button[aria-current=true]{background:#fff;color:#1f3a5f;font-weight:600}
+nav button .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#7ccf82;margin-left:6px;vertical-align:middle}
+main{max-width:900px;margin:18px auto;padding:0 12px}
+.slide{background:var(--card);border-radius:14px;padding:22px 22px 18px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.sh{display:flex;align-items:center;gap:12px;border-bottom:3px solid var(--navy);padding-bottom:8px;margin-bottom:14px}
+.sh .code{background:var(--band);color:#fff;font-weight:700;padding:3px 10px;border-radius:6px}
+.sh h2{margin:0;font-size:24px;line-height:1.15;color:var(--navy)}
+.b{transition:opacity .45s, transform .45s}
+.b.pend{opacity:.07;transform:translateY(4px)}
+.hl{outline:3px solid #f2a900;outline-offset:4px;border-radius:8px;background-color:var(--hlbg);box-shadow:0 0 0 8px var(--hlbg);transition:outline-color .3s,background-color .3s,box-shadow .3s}
+tr.hl>td{background:var(--hlbg)}
+.cap .w{border-radius:4px;padding:0 1px;transition:background-color .12s}
+.cap .w.said{color:var(--soft)}
+.cap .w.now{background:#ffd54f;color:#1d1d1f}
+.more{margin-top:14px;border-top:1px dashed var(--line);padding-top:12px}
+.moreB{font-size:15px}
+.mex{background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:10px}
+.mex .pt{font-size:19px}
+.mex .ctl{margin-top:8px}
+.mstep[hidden],.moreL[hidden],.mex .ctl[hidden]{display:none}
+.ppause{display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap;background:var(--warn);border:2px solid #f2a900;border-radius:10px;padding:10px 14px;margin:4px 0 14px;font-size:15px}
+.ppause .pi{font-size:26px;line-height:1;flex:none}
+.ppause ol{margin:4px 0 0;padding-left:20px}
+.ppause>div{flex:1 1 260px}
+.ppause .btn{flex:none;align-self:center}
+.packet{display:flex;gap:12px;align-items:center;background:var(--warn);border:2px solid #f2a900;border-radius:12px;padding:12px 16px;margin:0 0 14px;font-size:17px}
+.packet .pi{font-size:30px;line-height:1;flex:none}
+.packet a{color:var(--navy);font-weight:600}
+.pkr{display:flex;align-items:center;gap:8px;font-size:13px;background:rgba(255,255,255,.12);border-radius:8px;padding:6px 10px;margin-top:10px}
+.pkr a{color:#fff;font-weight:600}
+.rule{border:2.5px solid var(--navy);background:var(--tint);border-radius:12px;padding:12px 16px;margin:12px 0;text-align:center}
+.rbig{font-size:19px;font-weight:600}.rf{font-size:23px;margin-top:4px}.why{font-size:14px;color:var(--soft);margin-top:6px}
+.box{position:relative;border-radius:12px;padding:22px 16px 14px;margin:22px 0 12px}
+.watch{background:var(--gray);border:1.5px solid var(--line)}
+.turn{border:2px dashed var(--navy);scroll-margin-top:28px}
+.tag{position:absolute;top:-12px;left:14px;background:var(--band);color:#fff;font-size:12px;font-weight:600;padding:3px 12px;border-radius:20px}
+.watch>.tag{background:#555}
+.pt{font-size:22px;font-weight:600;margin-bottom:6px}
+.step{display:grid;grid-template-columns:28px minmax(0,1fr) minmax(0,1.3fr);gap:10px;align-items:center;padding:7px 0;border-bottom:1px dotted var(--line)}
+.sn{width:24px;height:24px;border-radius:50%;background:var(--band);color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.sl{font-size:14px;color:var(--soft)}.sm{font-size:18px}
+.res{text-align:right;margin-top:8px}
+.boxed{display:inline-block;border:2.5px solid var(--navy);border-radius:7px;padding:2px 12px;font-size:20px;font-weight:600;background:var(--card)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.two .step{grid-template-columns:28px minmax(0,1fr) minmax(0,1fr)}
+.note{font-size:14px;background:var(--gray);border-radius:8px;padding:8px 12px;margin:10px 0}
+.warn{background:var(--warn);border-left:5px solid #f2a900;padding:10px 14px;border-radius:8px;font-size:15px}
+.vs{display:flex;justify-content:center;gap:24px;flex-wrap:wrap;font-size:18px;margin-top:6px}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.2;margin:0 2px}
+.fr>span:first-child{border-bottom:1.6px solid currentColor;padding:0 3px 2px}.fr>span:last-child{padding-top:2px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.prob{border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--card);display:flex;flex-direction:column;gap:8px}
+.prob.ok{border-color:var(--ok);background:var(--okbg)}
+.q{font-size:18px}.q .n{font-weight:700;margin-right:4px}
+.a{font-size:20px;display:flex;align-items:center;flex-wrap:wrap;gap:2px}
+.in{width:3.2em;font-size:18px;padding:3px 4px;border:2px solid var(--line);border-radius:6px;background:var(--card);text-align:center;vertical-align:middle}
+sup .in{font-size:16px;width:2.6em;padding:1px 2px;vertical-align:.6em}
+.in:focus{outline:3px solid var(--blue);outline-offset:1px}
+.in.good{border-color:var(--ok);background:var(--okbg)}.in.wrong{border-color:var(--bad);background:var(--badbg)}
+.ctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.btn,.chk,.show{border:0;border-radius:8px;padding:8px 16px;min-height:44px;cursor:pointer;font-weight:600}
+.chk{background:var(--band);color:#fff}
+.show{background:transparent;border:1.5px solid var(--line)}
+.fb{font-size:14px}.fb.good{color:var(--ok);font-weight:600}.fb.bad{color:var(--bad)}
+.chs{display:inline-flex;gap:6px;flex-wrap:wrap}
+.ch{border:1.5px solid var(--line);background:var(--card);border-radius:22px;padding:6px 14px;min-height:44px;cursor:pointer;font-size:15px}
+.ch.sel{border-color:var(--navy);font-weight:600}
+.ch.sel.good{border-color:var(--ok);background:var(--okbg);color:var(--ok)}
+.ch.sel.wrong{border-color:var(--bad);background:var(--badbg);color:var(--bad)}
+.shake{animation:sh .3s}@keyframes sh{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+table.xy{border-collapse:collapse;font-size:16px}
+table.xy th,table.xy td{border:1.5px solid var(--soft);padding:3px 10px;text-align:center;min-width:44px;height:34px}
+table.xy th{background:var(--gray)}
+table.xy td.nt{border:0;text-align:left;font-size:14px;color:var(--navy)}
+table.xy .in{width:3.4em}
+svg.graph{max-width:100%;height:auto}
+svg .gl{stroke:var(--line);stroke-width:1}svg .ax{stroke:var(--ink);stroke-width:1.5}svg .tk{font-size:10px;fill:var(--soft)}
+.keyonly{display:none}.keyonly.on{display:inline}
+.cmp{border-radius:12px;padding:12px;text-align:center;border:2px solid}
+.cmp.lin{border-color:var(--green)}.cmp.exp{border-color:var(--blue)}.cmp.dec{border-color:var(--red)}
+.ch1{font-weight:700;font-size:16px}.cbig{font-size:18px;margin:4px 0 8px}
+.cmrow{display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap}
+.order{display:flex;gap:10px;flex-wrap:wrap;background:var(--tint);border:2px solid var(--navy);border-radius:12px;padding:12px}
+.order>div{flex:1 1 180px;text-align:center;font-size:15px}
+.on{display:inline-flex;width:24px;height:24px;border-radius:50%;background:var(--band);color:#fff;align-items:center;justify-content:center;font-weight:700;font-size:12px;margin-right:4px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px}
+.card{border:2px solid var(--navy);border-radius:12px;padding:10px;text-align:center}
+.cn{font-weight:700;color:#fff;background:var(--band);border-radius:6px;padding:2px 0;font-size:14px}
+.cw{font-size:14px;margin:8px 0}.cm{font-size:19px}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin:14px 0}
+.how div{background:var(--tint);border-radius:10px;padding:12px;font-size:15px}
+.how>div>b:first-child{display:block;color:var(--navy);margin-bottom:2px}
+.pager{display:flex;justify-content:space-between;gap:10px;margin-top:18px}
+.btn{background:var(--gray);border:1.5px solid var(--line)}
+.btn.pri{background:var(--band);color:#fff;border-color:var(--band)}
+.ln{display:grid;grid-template-columns:auto 1fr;gap:8px 10px;align-items:center;font-size:17px}
+.ci .a{font-size:17px}
+.sum td,.sum th{padding:6px 10px;border-bottom:1px solid var(--line);text-align:left;font-size:15px}
+.sum{border-collapse:collapse;width:100%;margin:10px 0}
+.name{font-size:16px;padding:8px 10px;border:2px solid var(--line);border-radius:8px;background:var(--card);width:min(100%,320px)}
+textarea.copy{width:100%;min-height:150px;font:14px/1.4 ui-monospace,monospace;border:1px solid var(--line);border-radius:8px;padding:8px;background:var(--gray)}
+.player{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);box-shadow:0 -2px 10px rgba(0,0,0,.08);padding:10px 12px;z-index:5}
+.pin{max-width:900px;margin:0 auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.cap{flex:1 1 300px;font-size:15px;min-height:44px;display:flex;align-items:center;color:var(--ink)}
+.pbtn{border:0;background:var(--gray);border-radius:50%;width:44px;height:44px;cursor:pointer;font-size:16px;display:inline-flex;align-items:center;justify-content:center}
+.pbtn.big{background:var(--band);color:#fff;width:52px;height:52px;font-size:20px}
+.pbtn:focus-visible,.btn:focus-visible,.ch:focus-visible,.chk:focus-visible,nav button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.spd{border:1.5px solid var(--line);border-radius:8px;padding:6px;background:var(--card);min-height:44px}
+.lnk{background:none;border:0;color:var(--navy);text-decoration:underline;cursor:pointer;font-size:14px;min-height:44px}
+.bar{height:4px;background:var(--line);border-radius:4px;overflow:hidden;flex-basis:100%}
+.bar i{display:block;height:100%;background:var(--blue);width:0;transition:width .3s}
+
+.tools{display:flex;gap:6px}
+.tbtn{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--line);background:var(--card);border-radius:8px;padding:6px 12px;min-height:44px;cursor:pointer;font-size:14px;font-weight:600}
+.tbtn svg{width:18px;height:18px}
+.tbtn[aria-pressed=true]{background:var(--band);color:#fff;border-color:var(--band)}
+.dock{position:fixed;top:0;right:0;bottom:var(--pbh,84px);width:430px;max-width:100%;background:var(--card);border-left:1px solid var(--line);box-shadow:-4px 0 14px rgba(0,0,0,.1);z-index:6;display:none;flex-direction:column}
+body.docked .dock{display:flex}
+@media(min-width:1000px){body.docked{padding-right:430px}}
+.phd.wt{padding-top:0}
+@media(max-width:999px){.dock{top:auto;max-height:72vh;width:100%;border-left:0;border-top:1px solid var(--line)}#wbP.open .wbwrap{min-height:42vh}.ckeys button{min-height:36px}.cres{font-size:22px}.calc{padding:8px}}
+.panel{display:none;flex-direction:column;border-bottom:1px solid var(--line);min-height:0}
+.panel.open{display:flex}
+#wbP.open{flex:1}
+.phd{display:flex;align-items:center;gap:6px;padding:8px 10px;background:var(--gray);flex-wrap:wrap}
+.phd b{flex:1;font-size:15px;color:var(--navy)}
+.ib{border:1.5px solid var(--line);background:var(--card);border-radius:8px;min-width:40px;min-height:40px;cursor:pointer;font-size:14px;padding:0 8px}
+.ib.on{border-color:var(--navy);box-shadow:inset 0 0 0 2px var(--navy)}
+.sw{width:40px;padding:0;display:inline-flex;align-items:center;justify-content:center}
+.sw i{width:18px;height:18px;border-radius:50%;display:block}
+.wbwrap{flex:1;position:relative;min-height:160px;background:#fff}
+.wbwrap.grid{background-color:#fff;background-image:linear-gradient(#e3e7ec 1px,transparent 1px),linear-gradient(90deg,#e3e7ec 1px,transparent 1px);background-size:24px 24px}
+#wb{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
+.calc{padding:10px}
+.cdisp{background:var(--gray);border-radius:8px;padding:8px 10px;text-align:right;margin-bottom:8px;outline:none}
+.cdisp:focus-visible{outline:3px solid var(--blue)}
+.cexp{font-size:15px;color:var(--soft);min-height:22px;overflow-wrap:anywhere}
+.cres{font-size:26px;font-weight:600;min-height:34px;overflow-wrap:anywhere}
+.ckeys{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.ckeys button{min-height:42px;border:1px solid var(--line);border-radius:8px;background:var(--card);font-size:17px;cursor:pointer}
+.ckeys .op{background:var(--tint);font-weight:600}
+.ckeys .eq{background:var(--band);color:#fff;border-color:var(--band)}
+.ckeys .fn{font-size:14px}
+@media (max-width:600px){h1{font-size:24px}.slide{padding:16px 12px}.step{grid-template-columns:28px 1fr}.step .sm{grid-column:2}.sh h2{font-size:20px}}
+@media (prefers-reduced-motion:reduce){.b,.bar i,.hl,.cap .w{transition:none}.shake{animation:none}}
+.in.wide{text-align:left;max-width:100%;font-size:18px;padding:4px 8px}
+.pw{display:inline-flex;flex-direction:column;gap:2px;max-width:100%}
+.pv{font-size:16px;color:var(--soft);min-height:1.4em;padding-left:6px}
+.prob .ln{grid-template-columns:auto 1fr;font-size:16px}
+.red{color:var(--red)}.hlb{color:var(--blue)}
+table.mbox{border-collapse:collapse;font-size:18px}
+table.mbox th{font-weight:600;color:var(--navy);padding:4px 10px;text-align:center}
+table.mbox td{border:2px solid var(--ink);min-width:70px;height:44px;text-align:center;padding:2px 8px;background:var(--card)}
+table.mbox td.k1,span.k1{background:light-dark(#fff1c4,#4a3d10)}
+table.mbox td.k2{background:light-dark(#d9ecff,#173450)}
+span.k1{border-radius:4px;padding:0 2px}
+.polyex{text-align:center;margin:4px 0 8px}
+.pbig{font-size:34px;font-weight:600;display:inline-flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.pbig .t{border-bottom:3px solid #9bb3cf;padding:0 4px}.pbig .lc,.pbig .dg{color:var(--blue)}.pbig .cst{color:var(--green)}
+table.vocab{width:100%;border-collapse:collapse;font-size:15px}
+table.vocab td{padding:6px 8px;border-bottom:1px solid var(--line)}
+table.vocab td:first-child{font-weight:700;color:var(--navy);white-space:nowrap}
+table.vocab td:last-child{font-size:17px}
+table.ntab{border-collapse:collapse;width:100%;font-size:15px}
+table.ntab th{background:var(--band);color:#fff;padding:5px;font-size:14px}
+table.ntab td{border:1px solid var(--line);padding:4px 8px}
+table.ntab td:first-child{text-align:center;font-weight:700;width:38px;color:var(--navy)}
+table.ftab{border-collapse:collapse;font-size:15px;justify-self:center}
+table.ftab th,table.ftab td{border:1px solid var(--line);padding:3px 12px;text-align:center}
+table.ftab th{background:var(--gray)}
+table.ftab tr.win td{background:light-dark(#fff1c4,#4a3d10);font-weight:700}
+.graphnote{display:flex;align-items:center;gap:16px;flex-wrap:wrap;font-size:15px;background:var(--gray);border-radius:10px;padding:10px 14px;margin:14px 0}
+.graphnote>div{flex:1 1 220px}
+h3.sub{color:var(--navy);margin:18px 0 0;font-size:18px}
+.rectrow{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.rect{position:relative;width:150px;height:84px;background:var(--tint);border:2px solid var(--navy);margin:0 90px 28px 0;flex:none}
+.rect .rw{position:absolute;bottom:-26px;left:0;right:0;text-align:center;font-size:15px}
+.rect .rh{position:absolute;left:158px;top:30px;font-size:15px;white-space:nowrap}
+.order>div{flex:1 1 140px}
+@media(max-width:600px){.prob .ln{grid-template-columns:1fr;gap:4px}.prob .ln>span:nth-child(odd){font-weight:600;margin-top:6px}}
+.meth{background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:8px 12px}
+.mh{font-weight:700;color:var(--navy);margin-bottom:4px}
+.mrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.mlist{font-size:16px;line-height:1.9}.mlist .sn{display:inline-flex;width:20px;height:20px;font-size:11px;vertical-align:middle;margin-right:4px}
+.mres{text-align:center;font-size:18px;margin-top:4px}
+.diff{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;background:var(--warn);border-left:5px solid #f2a900;border-radius:8px;padding:10px 14px;margin:10px 0;text-align:center;font-size:16px;line-height:1.6}
+.diff .ne{font-size:36px;font-weight:700;color:var(--red)}
+@media(max-width:600px){.diff{grid-template-columns:1fr}.diff .ne{font-size:28px;line-height:1}}
+.exs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.exbox{background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px}
+.exbox .step{grid-template-columns:28px minmax(0,1fr) minmax(0,1.2fr)}
+.exl{display:inline-block;background:#555;color:#fff;font-size:12px;font-weight:600;border-radius:12px;padding:2px 10px;margin-bottom:6px;text-transform:uppercase;letter-spacing:.5px}
+.exrow{display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap;margin:6px 0}
+.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;margin:10px 0}
+.three .cmp{text-align:left}.three .ch1{font-size:20px;font-weight:700;text-align:center}
+.order5{margin:6px 0 10px;padding-left:24px;font-size:16.5px;line-height:1.55}
+.patbox{border:1.5px solid var(--line);border-radius:10px;padding:8px;text-align:center;background:var(--card)}
+.prob .ln .chs+.why{margin-left:6px}
+</style>
+</head>
+<body>
+<header><div class="hin">
+  <div class="htop">
+    <div><div class="course">Foundations Alg 1 Sem 2</div><h1>Unit 8: Graphing Quadratics</h1></div>
+    <div class="score" id="score">Solved 0 / 0</div>
+  </div>
+  <div class="pkr"><span aria-hidden="true">📝</span><span><b>Fill in your notes packet as you watch.</b> No packet? <a href="packet/Unit7_Notes_Student.pdf" target="_blank" rel="noopener">Open the printable packet</a></span></div>
+  <nav id="nav" aria-label="Lessons"></nav>
+</div></header>
+<main id="main"><div class="slide">Loading the lesson…</div></main>
+
+<aside class="dock" id="dock" aria-label="Tools">
+  <section class="panel" id="calcP" aria-label="Calculator">
+    <div class="phd"><b>Calculator</b><button type="button" class="ib" data-close="calc" aria-label="Close calculator">✕</button></div>
+    <div class="calc">
+      <div class="cdisp" id="cdisp" tabindex="0" aria-label="Calculator display. You can type here."><div class="cexp" id="cexp"></div><div class="cres" id="cres" aria-live="polite">0</div></div>
+      <div class="ckeys" id="ckeys"></div>
+    </div>
+  </section>
+  <section class="panel" id="wbP" aria-label="Whiteboard">
+    <div class="phd"><b>Whiteboard</b><button type="button" class="ib" data-close="wb" aria-label="Close whiteboard">✕</button></div>
+    <div class="phd wt">
+      <button type="button" class="ib sw on" data-col="#1d1d1f" aria-label="Black pen"><i style="background:#1d1d1f"></i></button>
+      <button type="button" class="ib sw" data-col="#1565c0" aria-label="Blue pen"><i style="background:#1565c0"></i></button>
+      <button type="button" class="ib sw" data-col="#c62828" aria-label="Red pen"><i style="background:#c62828"></i></button>
+      <button type="button" class="ib" data-tool="erase">Eraser</button>
+      <button type="button" class="ib" id="wbGrid" aria-pressed="false">Grid</button>
+      <button type="button" class="ib" id="wbUndo">Undo</button>
+      <button type="button" class="ib" id="wbClear">Clear</button></div>
+    <div class="wbwrap" id="wbWrap"><canvas id="wb" aria-label="Whiteboard drawing area"></canvas></div>
+  </section>
+</aside>
+<div class="player" role="region" aria-label="Narration">
+  <div class="pin">
+    <button class="pbtn" id="prevB" aria-label="Previous sentence" title="Previous sentence">⏮</button>
+    <button class="pbtn big" id="playB" aria-label="Play narration" title="Play">▶</button>
+    <button class="pbtn" id="nextB" aria-label="Next sentence" title="Next sentence">⏭</button>
+    <div class="cap" id="cap" aria-live="polite">Press ▶ to hear this page read to you.</div>
+    <select class="spd" id="spd" aria-label="Speed"><option value=".85">Slow</option><option value="1" selected>Normal</option><option value="1.2">Fast</option></select>
+    <button class="lnk" id="allB">Show all steps</button>
+    <div class="tools"><button type="button" class="tbtn" id="wbB" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16l-1 4z"/><path d="M14 6l3 3"/></svg>Whiteboard</button><button type="button" class="tbtn" id="calcB" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></svg>Calculator</button></div>
+    <div class="bar"><i id="barI"></i></div>
+  </div>
+</div>
+
+<script>
+{
+/* ---------- helpers ---------- */
+const fr=(n,d)=>`<span class="fr"><span>${n}</span><span>${d}</span></span>`;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const inp=a=>{const w=Math.max(2.2,a.split('|')[0].length*.7+1.6);return `<input class="in" data-a="${esc(a)}" style="width:${w}em" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="answer">`};
+// template: ^{ans} -> superscript blank, {ans} -> blank, ^(...) or ^n -> superscript
+const T=s=>s.replace(/\^\{([^}]*)\}/g,(m,a)=>`<sup>${inp(a)}</sup>`).replace(/\{([^}]*)\}/g,(m,a)=>inp(a)).replace(/\^\(([^)]*)\)|\^([−-]?\d+)/g,(m,a,b)=>`<sup>${a??b}</sup>`);
+const step=(n,l,m,b)=>`<div class="step b" data-b="${b}"><span class="sn">${n}</span><span class="sl">${l}</span><span class="sm">${T(m)}</span></div>`;
+const res=(h,b)=>`<div class="res b" data-b="${b}">Answer: <span class="boxed">${T(h)}</span></div>`;
+const rule=(big,f,extra,b)=>`<div class="rule b" data-b="${b}"><div class="rbig">${T(big)}</div>${f?`<div class="rf">${T(f)}</div>`:''}${extra?`<div class="why">${T(extra)}</div>`:''}</div>`;
+const chs=(opts,ok)=>`<span class="chs" data-ok="${ok}">${opts.map(o=>`<button type="button" class="ch" data-v="${o}">${o}</button>`).join('')}</span>`;
+let SID='';
+const prob=({n,q,a='',hint='',wide=false})=>`<div class="prob" data-id="${SID}-${n}" data-hint="${esc(hint)}"${wide?' style="grid-column:1/-1"':''}>
+  <div class="q"><span class="n">${n}.</span>${T(q)}</div>${a?`<div class="a">${a}</div>`:''}
+  <div class="ctl">${a.includes('<input')?'<button type="button" class="chk">Check</button>':''}<button type="button" class="show" hidden>Show answer</button><span class="fb" role="status"></span></div></div>`;
+const turn=(ps,label='Your Turn')=>`<div class="box turn"><div class="tag">${label}</div><div class="grid">${ps.map(prob).join('')}</div></div>`;
+/* extra worked examples, one list per Watch Me box, in page order */
+const MORE=[
+ // 8.1 parent function
+ [],
+ // 8.1 vertex form
+ [{q:'y = −(x − 2)^2 + 5',s:[['a? A minus sign in front','a = −1, negative, so it opens down'],['h? (x − 2): opposite sign','h = 2'],['k? + 5: same sign','k = 5']],a:'vertex (2, 5), opens down'},
+  {q:'y = 4(x + 1)^2',s:[['a?','a = 4, positive, so it opens up'],['h? (x + 1): opposite sign','h = −1'],['k? Nothing added','k = 0']],a:'vertex (−1, 0), opens up'}],
+ // 8.1 reading
+ [],
+ // 8.1 graphing
+ [{q:'y = (x + 1)^2 − 4',s:[['Vertex: h opposite, k same','(−1, −4)'],['Axis of symmetry','x = −1'],['a = 1, positive','opens up'],['Over 1 up 1, over 2 up 4','(−2, −3) (0, −3) (−3, 0) (1, 0)']],a:'vertex (−1, −4), opens up'}],
+ // 8.2 identify
+ [],
+ // 8.2 graphing A
+ [],
+ // 8.2 graphing B
+ []
+];
+let WI=0;
+const more=exs=>!exs||!exs.length?'':`<div class="more"><button type="button" class="btn moreB" aria-expanded="false">➕ Need more examples? Show ${exs.length} more</button>
+ <div class="moreL" hidden><div class="why" style="text-align:left">Try each step in your notes packet first, then press <b>Next step</b> to check yourself.</div>
+ ${exs.map((e,i)=>`<div class="mex"><div class="pt">Example ${i+1}: ${T(e.q)}</div>
+  ${e.s.map(([l,m],j)=>`<div class="step mstep" hidden><span class="sn">${j+1}</span><span class="sl">${T(l)}</span><span class="sm">${T(m)}</span></div>`).join('')}
+  <div class="res mstep" hidden>Answer: <span class="boxed">${T(e.a)}</span>${e.x||''}</div>
+  <div class="ctl"><button type="button" class="chk nxs">Next step</button><button type="button" class="show alls">Show all steps</button></div></div>`).join('')}</div></div>`;
+const watch=(inner)=>`<div class="box watch"><div class="tag">Watch Me</div>${inner}${more(MORE[WI++])}</div>`;
+
+// curves: [{f, color}]; pts: dots; sols: ringed crossing points; aos: dashed axis of symmetry; hide: drawing appears once the problem is solved
+function graph({xmin=-10,xmax=10,ymin=-10,ymax=10,w=260,h=260,curves=[],pts=[],sols=[],aos=null,color='var(--blue)',hide=false,labels=true,every=2}){
+  const sx=x=>(x-xmin)/(xmax-xmin)*w, sy=y=>h-(y-ymin)/(ymax-ymin)*h;
+  let g='';
+  for(let x=xmin;x<=xmax;x++)g+=`<line x1="${sx(x)}" y1="0" x2="${sx(x)}" y2="${h}" class="gl"/>`;
+  for(let y=ymin;y<=ymax;y++)g+=`<line x1="0" y1="${sy(y)}" x2="${w}" y2="${sy(y)}" class="gl"/>`;
+  g+=`<line x1="0" y1="${sy(0)}" x2="${w}" y2="${sy(0)}" class="ax"/><line x1="${sx(0)}" y1="0" x2="${sx(0)}" y2="${h}" class="ax"/>`;
+  if(labels){for(let x=xmin;x<=xmax;x++)if(x&&x%every===0)g+=`<text x="${sx(x)}" y="${sy(0)+12}" class="tk" text-anchor="middle">${x}</text>`;
+    for(let y=ymin;y<=ymax;y++)if(y&&y%every===0)g+=`<text x="${sx(0)-4}" y="${sy(y)+3}" class="tk" text-anchor="end">${y}</text>`;}
+  let c='';
+  if(aos!==null)c+=`<line x1="${sx(aos)}" y1="0" x2="${sx(aos)}" y2="${h}" stroke="var(--red)" stroke-width="1.8" stroke-dasharray="6 4"/>`;
+  for(const cv of curves){let d='',pen=false;for(let i=0;i<=600;i++){const x=xmin+(xmax-xmin)*i/600,y=cv.f(x);if(!isFinite(y)||y>ymax+.3||y<ymin-.3){pen=false;continue}d+=`${pen?'L':'M'}${sx(x).toFixed(1)},${sy(y).toFixed(1)} `;pen=true}
+    c+=`<path d="${d}" fill="none" stroke="${cv.color||color}" stroke-width="2.5"/>`;}
+  for(const [x,y] of pts)c+=`<circle cx="${sx(x)}" cy="${sy(y)}" r="4" fill="${color}"/>`;
+  for(const [x,y] of sols)c+=`<circle cx="${sx(x)}" cy="${sy(y)}" r="8" fill="none" stroke="var(--red)" stroke-width="2.4"/>`;
+  return `<svg class="graph" width="${w}" height="${h}" viewBox="-2 -2 ${w+4} ${h+4}" role="img" aria-label="graph">${g}<g class="${hide?'keyonly':''}">${c}</g></svg>`;
+}
+const table=(xs,ys,notes)=>`<table class="xy"><tr><th>x</th><th>y</th>${notes?'<th class="nt" style="background:none;border:0"></th>':''}</tr>${xs.map((x,i)=>`<tr><td>${x}</td><td>${ys[i]}</td>${notes?`<td class="nt">${notes[i]??''}</td>`:''}</tr>`).join('')}</table>`;
+
+/* ---------- Unit 8 helpers ---------- */
+// wide answer box. a = "pts:(x,y),(x,y)" for points (any order), or plain answers separated by |
+const pin=(a,w)=>{const show=a.replace(/^\w+:/,'').split('|')[0].replace(/,(?=\S)/g,', ');w=w||Math.max(7,show.length*.62+2.5);
+  return `<span class="pw"><input class="in wide" data-a="${esc(a)}" data-show="${esc(show)}" style="width:${w}em" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="answer"><span class="pv" aria-hidden="true"></span></span>`};
+const lab=(l,h)=>`<span>${l}</span><span>${h}</span>`;
+const lns=(...rows)=>`<div class="ln">${rows.join('')}</div>`;
+const LR=['Left','Right'],UD=['Up','Down'],MM=['Min','Max'],YN=['Yes','No'];
+// a point as two blanks
+const ptIn=(h,k)=>T(`({${h}}, {${k}})`);
+// the parabola features as inputs; hs/vs = [direction, amount]
+const feats=({h,k,mm,inc,dec,refl,hs,vs})=>lns(
+  lab('Vertex',ptIn(h,k)),lab('Axis of symmetry',T(`x = {${h}}`)),lab('Min or max?',chs(MM,mm)),
+  lab('Increasing',chs(LR,inc)+' <span class="why" style="white-space:nowrap">of the vertex</span>'),lab('Decreasing',chs(LR,dec)+' <span class="why" style="white-space:nowrap">of the vertex</span>'),
+  lab('Reflection?',chs(YN,refl)),lab('Horizontal shift',chs(LR,hs[0])+' '+T(`{${hs[1]}}`)+' units'),lab('Vertical shift',chs(UD,vs[0])+' '+T(`{${vs[1]}}`)+' units'));
+const withGraph=(left,g,note='The graph appears when your answers are right.')=>`<div class="two" style="align-items:center;width:100%"><div>${left}</div><div style="text-align:center">${g}${note?`<div class="why">${note}</div>`:''}</div></div>`;
+const pattern=()=>{const cols=['#1a73e8','#2e7d32','#c62828'];let s='';
+  [[1,1],[2,4],[3,9]].forEach(([o,u],i)=>{const x0=8+[0,50,118][i],y0=150,x1=x0+o*18,y1=y0-u*13,c=cols[i];
+    s+=`<circle cx="${x0}" cy="${y0}" r="4" fill="currentColor"/><path d="M${x0},${y0} H${x1} V${y1}" fill="none" stroke="${c}" stroke-width="2.2"/><circle cx="${x1}" cy="${y1}" r="3.5" fill="${c}"/>`+
+      `<text x="${(x0+x1)/2}" y="${y0+15}" font-size="11.5" text-anchor="middle" fill="${c}">over ${o}</text><text x="${x1+4}" y="${(y0+y1)/2+4}" font-size="11.5" fill="${c}">up ${u}</text>`});
+  return `<svg width="215" height="172" viewBox="0 0 215 172" role="img" aria-label="Perfect squares pattern: over 1 up 1, over 2 up 4, over 3 up 9">${s}</svg>`};
+const updown=()=>`<svg width="440" height="104" viewBox="0 0 440 104" style="max-width:100%;height:auto" font-size="12.5" role="img" aria-label="Opens up: decreasing then increasing, vertex is a min. Opens down: increasing then decreasing, vertex is a max.">
+  <path d="M70,8 Q110,136 150,8" fill="none" stroke="#1a73e8" stroke-width="2.4"/><circle cx="110" cy="72" r="4" fill="currentColor"/>
+  <text x="118" y="88" fill="currentColor">min</text><text x="62" y="56" text-anchor="end" fill="#c62828">Dec. ↘</text><text x="158" y="56" fill="#2e7d32">↗ Inc.</text>
+  <path d="M290,96 Q330,-32 370,96" fill="none" stroke="#c62828" stroke-width="2.4"/><circle cx="330" cy="32" r="4" fill="currentColor"/>
+  <text x="338" y="24" fill="currentColor">max</text><text x="282" y="60" text-anchor="end" fill="#2e7d32">Inc. ↗</text><text x="378" y="60" fill="#c62828">↘ Dec.</text></svg>`;
+const GR='#2e7d32';
+
+/* ---------- slides ---------- */
+const S=[];
+const NAV={start:'Start',parent:'8.1 Parent function','vertex-form':'8.1 Vertex form',reading:'8.1 Reading a parabola',graphing:'8.1 Graphing',solutions:'8.2 Finding solutions',systems:'8.2 Graphing systems',summary:'Summary',finish:'Finish'};
+const add=(id,code,title,html,beats)=>S.push({id,code,title,html,beats});
+
+SID='start';
+add('start','8','Start here',`
+<p style="font-size:18px;margin-top:0">These are the Unit 8 notes, read out loud. Use them if you missed class or want a redo.</p>
+<div class="packet"><span class="pi" aria-hidden="true">📝</span><div><b>Get your Unit 8 notes packet before you press ▶.</b> Complete it as you watch: copy each example and each step into your packet as it shows up. Graph on the grids in your packet. <a href="packet/Unit8_Notes_Student.pdf" target="_blank" rel="noopener">Print or open the packet</a></div></div>
+<div class="how">
+  <div><b>1. Listen &amp; write</b>Press ▶ at the bottom. Each step appears and lights up as it's explained. Write it in your packet.</div>
+  <div><b>2. Try it</b>At each Your Turn, the video pauses. Work the problems in your packet, then type your answers in the boxes and press <b>Check</b>. Graphs appear when you're right, so you can check your drawing.</div>
+  <div><b>3. Show your teacher</b>Finish at the last page and copy your score.</div>
+</div>
+<div class="note"><b>How to type your answers</b><br>Points: type each number in its own box, like ( <b>-2</b> , <b>4</b> ). &nbsp; Negatives use <b>-</b><br>Two solutions in one box: <b>(-2, -3), (4, 9)</b> &nbsp;&nbsp; None? Type <b>no solution</b></div>
+<h3 style="color:var(--navy);margin:18px 0 8px">Unit 8 cheat sheet</h3>
+<div class="cards">
+  <div class="card"><div class="cn">Vertex form</div><div class="cw">The vertex is<br><b>(h, k)</b></div><div class="cm">${T('y = a(x − h)^2 + k')}</div></div>
+  <div class="card"><div class="cn">a</div><div class="cw"><b>+</b> opens up (min)<br><b>−</b> opens down (max)</div><div class="cm">${T('y = −x^2')}<br>opens down</div></div>
+  <div class="card"><div class="cn">h &amp; k</div><div class="cw">h: <b>opposite</b> sign<br>k: <b>same</b> sign</div><div class="cm">${T('(x − 3)^2 + 2')}<br>vertex (3, 2)</div></div>
+  <div class="card"><div class="cn">Axis</div><div class="cw">Dashed line<br>through the vertex</div><div class="cm">x = h</div></div>
+  <div class="card"><div class="cn">Systems</div><div class="cw">Solutions = where<br>the graphs <b>cross</b></div><div class="cm">(x, y)</div></div>
+</div>`,[
+{s:"Welcome to Unit 8, Graphing Quadratics."},
+{s:"Before you start, get out your Unit 8 notes packet. Fill it in as you watch. Copy each example and each step into your packet as it shows up, and do your graphing on the grids in your packet."},
+{s:"On every page, press play to hear the lesson. The steps will show up one at a time."},
+{s:"Then you get to practice. Type your answers in the boxes and press Check. When you're right, the graph appears, so you can check the one you drew."},
+{s:"Points go in two boxes, one for x and one for y. Use the minus key for negatives."},
+{s:"At the end, copy your score and send it to your teacher. Press Next to start lesson 8.1."}]);
+
+SID='p81a';
+const xs=[-2,-1,0,1,2];
+add('parent','8.1','The parent function: y = x²',`
+${rule('A quadratic makes a U-shaped graph called a <b>parabola</b>.','','The <b>vertex</b> is the point where the parabola turns around. New function? Make a table, plot the points, connect them.',1)}
+${watch(`<div class="pt b" data-b="2">${T('y = x^2')}</div>
+<div class="two" style="align-items:center"><div>
+${step(1,'Pick x from −2 to 2','x = −2, −1, 0, 1, 2',3)}${step(2,'Square each x','(−2)^2 = 4, (−1)^2 = 1, 0^2 = 0',4)}${step(3,'Plot the points, draw a smooth U','vertex (0, 0), opens up',6)}
+<div class="b" data-b="5" style="margin-top:8px">${table(xs,[4,1,0,1,4],xs.map(x=>T(`(${x})^2`)))}</div></div>
+<div class="b" data-b="6" style="text-align:center">${graph({xmin:-5,xmax:5,ymin:-5,ymax:5,w:240,h:240,every:1,curves:[{f:x=>x*x}],pts:xs.map(x=>[x,x*x])})}</div></div>`)}
+<div class="note b" data-b="7"><b>Careful:</b> ${T('−x^2')} means ${T('−1 · x^2')}. Square first, <b>then</b> make it negative: ${T('−(−2)^2 = −(4) = −4')}</div>
+${turn([{n:1,wide:true,q:'y = −x^2: fill in the table.',
+  a:withGraph(`${table(xs,xs.map(x=>T(`{${-x*x}}`)),xs.map(x=>T(`−(${x})^2`)))}<div style="margin-top:10px">${lns(lab('Vertex',ptIn(0,0)),lab('Opens',chs(UD,'Down')))}</div>`,
+   graph({xmin:-5,xmax:5,ymin:-5,ymax:5,w:240,h:240,every:1,curves:[{f:x=>-x*x}],pts:xs.map(x=>[x,-x*x]),hide:true})),
+  hint:'Square x first, then make it negative. −(−2)² = −4 and −(1)² = −1. The minus sign flips the U, so it opens down.'}])}`,[
+{s:"Lesson 8.1. Graphing quadratics. We'll start with the parent function, y equals x squared."},
+{b:1,s:"A quadratic makes a U-shaped graph called a parabola. The vertex is the point where the parabola turns around. When we meet a new function, we make a table, plot the points, and connect them."},
+{b:2,s:"Let's graph y equals x squared."},
+{b:3,s:"Step 1. Pick some x values. We'll use negative 2 through 2."},
+{b:4,s:"Step 2. Square each x. Negative 2 squared is 4. Negative 1 squared is 1. Zero squared is zero."},
+{b:5,s:"Here's the whole table. 4, 1, 0, 1, 4."},
+{b:6,s:"Step 3. Plot the points and draw a smooth U. The vertex is at zero, zero, and the parabola opens up."},
+{b:7,s:"Be careful with negative x squared. It means negative 1 times x squared. Square first, then make it negative. So negative, negative 2 squared, is negative 4."},
+{s:"Your turn. Fill in the table for y equals negative x squared, then graph it in your packet. When your table is right, the graph will appear so you can check yours."}]);
+
+SID='p81b';
+const vf=(n,eq,a,h,k,op)=>({n,q:eq,a:lns(lab('a =',T(`{${a}}`)),lab('Vertex',ptIn(h,k)),lab('Opens',chs(UD,op))),
+  hint:`a is the number in front (a minus sign alone means −1). h is the opposite of the number inside the ( ). k has the same sign. a negative means it opens down.`});
+add('vertex-form','8.1','Vertex form',`
+${rule('y = a(x − h)^2 + k','','Vertex form shows you the <b>vertex (h, k)</b>, the turning point, right away.',1)}
+<div class="three">
+ <div class="cmp lin b" data-b="2"><div class="ch1" style="color:var(--green)">a</div><div><b>+</b> → opens <b>up</b> (smiley). Vertex is a <b>minimum</b>.<br><b>−</b> → opens <b>down</b> (frowny). Vertex is a <b>maximum</b>.<br>No number in front? a = 1</div></div>
+ <div class="cmp exp b" data-b="3"><div class="ch1" style="color:var(--blue)">h <span class="why">(left / right)</span></div><div>Use the <b>opposite</b> sign!<br>(x − 3) → h = 3<br>(x + 5) → h = −5 · just x → h = 0</div></div>
+ <div class="cmp dec b" data-b="4"><div class="ch1" style="color:var(--red)">k <span class="why">(up / down)</span></div><div>Use the <b>same</b> sign.<br>+ 2 → k = 2 · − 8 → k = −8<br>Nothing added? k = 0</div></div>
+</div>
+${watch(`<div class="pt b" data-b="5">${T('y = (x − 3)^2 + 2')}</div>
+${step(1,'a? Nothing in front','a = 1, positive, so it opens <b>up</b>',6)}${step(2,'h? (x − 3): opposite sign','h = 3',7)}${step(3,'k? + 2: same sign','k = 2',8)}${res('vertex (3, 2), opens up',9)}`)}
+${turn([vf(1,'y = −(x + 5)^2','-1','-5','0','Down'),vf(2,'y = x^2 − 8','1','0','-8','Up'),vf(3,'y = 2(x − 1)^2 − 6','2','1','-6','Up'),
+ vf(4,'y = −(x − 4)^2 + 3','-1','4','3','Down'),vf(5,'y = (x + 2)^2 + 7','1','-2','7','Up'),vf(6,'y = −3(x + 6)^2 − 1','-3','-6','-1','Down')])}`,[
+{s:"Lesson 8.1, continued. Vertex form."},
+{b:1,s:"Vertex form is y equals a, times x minus h, squared, plus k. It shows you the vertex, h comma k, right away."},
+{b:2,s:"The a value tells you which way it opens. If a is positive, it opens up, like a smiley face, and the vertex is a minimum. If a is negative, it opens down, like a frowny face, and the vertex is a maximum. If there's no number in front, a equals 1."},
+{b:3,s:"h moves the graph left or right. Use the opposite sign. x minus 3 means h is 3. x plus 5 means h is negative 5."},
+{b:4,s:"k moves the graph up or down. Use the same sign. Plus 2 means k is 2."},
+{b:5,s:"Let's try y equals x minus 3, squared, plus 2."},
+{b:6,s:"Step 1. There's no number in front, so a equals 1. That's positive, so it opens up."},
+{b:7,s:"Step 2. Inside the parentheses we see x minus 3. Opposite sign, so h is 3."},
+{b:8,s:"Step 3. Plus 2, same sign, so k is 2."},
+{b:9,s:"The vertex is 3 comma 2, and it opens up."},
+{s:"Your turn. Try problems 1 through 6. Find a, the vertex, and whether it opens up or down."}]);
+
+SID='p81c';
+const rd=(n,F,g)=>({n,wide:true,q:'Read this graph.',a:withGraph(feats(F),g,''),hint:'Find the turning point first. The axis of symmetry is x = the vertex\'s x. Read left to right for increasing and decreasing. Shifts: how did (0, 0) move to the vertex?'});
+add('reading','8.1','Reading a parabola',`
+<table class="vocab">
+ <tr class="b" data-b="1"><td>Vertex</td><td>The turning point, <b>(h, k)</b></td></tr>
+ <tr class="b" data-b="2"><td>Axis of symmetry</td><td>The dashed vertical line through the vertex. It splits the parabola into two matching halves. Always <b>x = h</b>.</td></tr>
+ <tr class="b" data-b="3"><td>Min or max</td><td>Opens <b>up</b> → the vertex is a <b>minimum</b>. Opens <b>down</b> → a <b>maximum</b>.</td></tr>
+ <tr class="b" data-b="4"><td>Increasing / decreasing</td><td>Read <b>left to right</b>. Going up = increasing. Going down = decreasing. Answer <b>left</b> or <b>right</b> of the vertex.</td></tr>
+ <tr class="b" data-b="5"><td>Reflection</td><td><b>a is negative</b> → flipped, so it opens down.</td></tr>
+ <tr class="b" data-b="6"><td>Shifts</td><td>How did ${T('y = x^2')} move from (0, 0) to the vertex? <b>h</b>: left or right. <b>k</b>: up or down.</td></tr>
+</table>
+<div class="b" data-b="4" style="text-align:center;margin:8px 0">${updown()}</div>
+${watch(`<div class="two" style="align-items:center"><div>
+<div class="pt b" data-b="7">Read this graph.</div>
+${step(1,'Turning point','vertex (−2, 4)',8)}${step(2,'Line through the vertex','axis of symmetry x = −2',9)}${step(3,'Opens down','max · reflection: yes',10)}${step(4,'Left to right','increasing left, decreasing right of the vertex',11)}${step(5,'(0, 0) → (−2, 4)','left 2, up 4',12)}</div>
+<div class="b" data-b="7" style="text-align:center">${graph({xmin:-6,xmax:4,ymin:-5,ymax:5,w:240,h:240,every:1,aos:-2,curves:[{f:x=>-((x+2)**2)+4}],pts:[[-2,4]]})}</div></div>`)}
+${turn([
+ rd(1,{h:'1',k:'-3',mm:'Min',inc:'Right',dec:'Left',refl:'No',hs:['Right','1'],vs:['Down','3']},graph({xmin:-4,xmax:6,ymin:-5,ymax:5,w:240,h:240,every:1,curves:[{f:x=>(x-1)**2-3}]})),
+ rd(2,{h:'3',k:'2',mm:'Max',inc:'Left',dec:'Right',refl:'Yes',hs:['Right','3'],vs:['Up','2']},graph({xmin:-2,xmax:8,ymin:-5,ymax:5,w:240,h:240,every:1,curves:[{f:x=>-((x-3)**2)+2}]}))])}`,[
+{s:"Lesson 8.1, continued. Reading a parabola. Here's the vocabulary."},
+{b:1,s:"The vertex is the turning point. We write it as the point h comma k."},
+{b:2,s:"The axis of symmetry is the dashed vertical line through the vertex. It splits the parabola into two matching halves. Its equation is always x equals h."},
+{b:3,s:"If the parabola opens up, the vertex is a minimum, the lowest point. If it opens down, the vertex is a maximum, the highest point."},
+{b:4,s:"For increasing and decreasing, read the graph from left to right, like reading a book. Going up is increasing. Going down is decreasing. We answer with left of the vertex, or right of the vertex."},
+{b:5,s:"If a is negative, the parabola was reflected, or flipped, so it opens down."},
+{b:6,s:"The shifts tell you how the parent graph moved, from zero, zero to the vertex. h tells you left or right. k tells you up or down."},
+{b:7,s:"Let's read this graph."},
+{b:8,s:"Step 1. The turning point is at negative 2, 4. That's the vertex."},
+{b:9,s:"Step 2. The axis of symmetry goes through the vertex, so it's x equals negative 2."},
+{b:10,s:"Step 3. It opens down, so the vertex is a maximum, and yes, it was reflected."},
+{b:11,s:"Step 4. Read left to right. On the left of the vertex, the graph goes up, so it's increasing. On the right, it goes down, so it's decreasing."},
+{b:12,s:"Step 5. To get from zero, zero to negative 2, 4, we move left 2 and up 4."},
+{s:"Your turn. Read graphs 1 and 2. Fill in every part, then press Check."}]);
+
+SID='p81d';
+const gp=(n,eq,F,g,hint)=>({n,wide:true,q:eq+' <span class="why">Graph it in your packet.</span>',a:withGraph(feats(F),g),hint});
+add('graphing','8.1','Graphing in vertex form',`
+<div class="two" style="align-items:center">
+<ol class="order5 b" data-b="1">
+ <li>Find and plot the <b>vertex (h, k)</b>.</li>
+ <li>Draw the <b>axis of symmetry</b> as a dashed line, x = h.</li>
+ <li>Look at <b>a</b>: opens up or down?</li>
+ <li>Use the <b>perfect squares pattern</b> to plot more points: from the vertex, over 1 up 1, over 2 up 4. Do both sides. (a negative? Go <b>down</b>.)</li>
+ <li>Plot at least <b>5 points</b>, then draw the parabola.</li>
+</ol>
+<div class="patbox b" data-b="2"><div class="why"><b>Perfect squares pattern</b></div>${pattern()}</div></div>
+${watch(`<div class="pt b" data-b="3">${T('y = (x − 3)^2 − 5')}</div>
+<div class="two" style="align-items:center"><div>
+${step(1,'Vertex: h opposite, k same','(3, −5)',4)}${step(2,'Axis of symmetry','x = 3',5)}${step(3,'a = 1, positive','opens up, so a min',6)}${step(4,'Over 1 up 1, over 2 up 4','(2, −4) (4, −4) (1, −1) (5, −1)',7)}${step(5,'Plot 5 points, draw the U','increasing right, decreasing left of the vertex',8)}${res('vertex (3, −5), min, right 3, down 5',9)}</div>
+<div class="b" data-b="4" style="text-align:center">${graph({w:260,h:260,aos:3,curves:[{f:x=>(x-3)**2-5}],pts:[[1,-1],[2,-4],[3,-5],[4,-4],[5,-1]]})}</div></div>`)}
+${turn([
+ gp(1,'y = −(x + 4)^2 + 1',{h:'-4',k:'1',mm:'Max',inc:'Left',dec:'Right',refl:'Yes',hs:['Left','4'],vs:['Up','1']},
+  graph({w:250,h:250,aos:-4,curves:[{f:x=>-((x+4)**2)+1}],pts:[[-6,-3],[-5,0],[-4,1],[-3,0],[-2,-3]],hide:true}),
+  'h is the opposite of +4, so h = −4. k = 1. a = −1, so it opens down: over 1 down 1, over 2 down 4. Opens down means increasing on the left.'),
+ gp(2,'y = (x + 2)^2 − 3',{h:'-2',k:'-3',mm:'Min',inc:'Right',dec:'Left',refl:'No',hs:['Left','2'],vs:['Down','3']},
+  graph({w:250,h:250,aos:-2,curves:[{f:x=>(x+2)**2-3}],pts:[[-4,1],[-3,-2],[-2,-3],[-1,-2],[0,1]],hide:true}),
+  'h is the opposite of +2, so h = −2. k = −3. a = 1, so it opens up: over 1 up 1, over 2 up 4.')])}`,[
+{s:"Lesson 8.1, continued. Graphing in vertex form."},
+{b:1,s:"Here are the steps. One, find and plot the vertex. Two, draw the axis of symmetry as a dashed line. Three, look at a to see if it opens up or down. Four, use the perfect squares pattern to plot more points. Five, plot at least 5 points, then draw the parabola."},
+{b:2,s:"The perfect squares pattern. Start at the vertex. Go over 1, up 1. Over 2, up 4. Over 3, up 9. Do it on both sides. If a is negative, go down instead of up."},
+{b:3,s:"Let's graph y equals x minus 3, squared, minus 5."},
+{b:4,s:"Step 1. h is the opposite of negative 3, so h is 3. k is negative 5. Plot the vertex at 3, negative 5."},
+{b:5,s:"Step 2. Draw the axis of symmetry, the dashed line x equals 3."},
+{b:6,s:"Step 3. a equals 1, which is positive, so it opens up. The vertex is a minimum."},
+{b:7,s:"Step 4. Use the pattern. Over 1, up 1, gives 2, negative 4, and 4, negative 4. Over 2, up 4, gives 1, negative 1, and 5, negative 1."},
+{b:8,s:"Step 5. That's 5 points. Draw a smooth U through them. It's decreasing on the left of the vertex and increasing on the right."},
+{b:9,s:"It moved right 3 and down 5 from the parent function."},
+{s:"Your turn. Graph problems 1 and 2 in your packet, then fill in each part here and press Check. Your graph will appear so you can compare."}]);
+
+SID='p82a';
+const sm=o=>graph({xmin:-5,xmax:5,ymin:-5,ymax:5,w:230,h:230,every:1,...o});
+const idp=(n,g,sol,count,hint)=>({n,q:'',a:`<div style="text-align:center;width:100%">${g}</div>`+lns(lab('# of solutions',T(`{${count}}`)),lab('Solution(s)',pin(sol))),hint});
+add('solutions','8.2','Systems with quadratics',`
+<table class="vocab">
+ <tr class="b" data-b="1"><td>Slope-intercept</td><td>y = mx + b <span class="why">m = slope = rise/run, b = y-intercept (0, b)</span></td></tr>
+ <tr class="b" data-b="2"><td>HOY</td><td>y = # <span class="why">Horizontal line, slope 0</span></td></tr>
+ <tr class="b" data-b="2"><td>VUX</td><td>x = # <span class="why">Vertical line, undefined slope</span></td></tr>
+ <tr class="b" data-b="3"><td>Quadratic</td><td>${T('y = a(x − h)^2 + k')} <span class="why">parabola, vertex (h, k)</span></td></tr>
+</table>
+${rule('A <b>solution</b> is a point (x, y) on <u>both</u> graphs.','','Look for where the graphs <b>cross</b> (intersect). There can be 0, 1, or 2 solutions.',4)}
+${watch(`<div class="two" style="align-items:center"><div>
+<div class="pt b" data-b="5">${T('y = x^2 − 6')} and y = x</div>
+${step(1,'Find where they cross','2 crossing points',6)}${step(2,'Read each point','(−2, −2) and (3, 3)',7)}${res('2 solutions: (−2, −2), (3, 3)',8)}</div>
+<div class="b" data-b="5" style="text-align:center">${graph({xmin:-5,xmax:5,ymin:-7,ymax:5,w:230,h:270,every:1,curves:[{f:x=>x*x-6},{f:x=>x,color:GR}],sols:[[-2,-2],[3,3]]})}</div></div>`)}
+${turn([
+ idp(1,sm({curves:[{f:x=>(x-1)**2+2},{f:()=>2,color:GR}]}),'pts:(1,2)','1','The line just touches the parabola at its vertex. Count the grid lines from the origin.'),
+ idp(2,sm({curves:[{f:x=>x*x+1},{f:x=>-x*x+3,color:GR}]}),'pts:(-1,2),(1,2)','2','Two parabolas can cross too. Both crossing points are 2 up.'),
+ idp(3,sm({xmin:-2,xmax:6,curves:[{f:x=>x*x-6*x+5},{f:x=>-x+1,color:GR}]}),'pts:(1,0),(4,-3)','2','One crossing is on the x-axis. The other is 3 below it.'),
+ idp(4,sm({curves:[{f:x=>x*x+2},{f:()=>-2,color:GR}]}),'no solution|none|no solutions','0','Do the graphs ever cross? If not, type no solution.')],'Your Turn: find the solutions')}`,[
+{s:"Lesson 8.2. Systems of equations with quadratics. First, a quick review of the equations we'll see."},
+{b:1,s:"Slope-intercept form is y equals m x plus b. m is the slope, rise over run, and b is the y-intercept."},
+{b:2,s:"Remember HOY and VUX. y equals a number is a horizontal line with zero slope. x equals a number is a vertical line with undefined slope."},
+{b:3,s:"And quadratics in vertex form make a parabola with vertex h comma k."},
+{b:4,s:"A system is two or more equations. A solution is a point that's on both graphs, so look for where the graphs cross. There can be zero, one, or two solutions."},
+{b:5,s:"Here's y equals x squared minus 6, and y equals x."},
+{b:6,s:"Step 1. Find where they cross. They cross in 2 places."},
+{b:7,s:"Step 2. Read each point. Negative 2, negative 2, and 3, 3."},
+{b:8,s:"So this system has 2 solutions."},
+{s:"Your turn. For each graph, count the solutions and write them as points. Put commas between points. If they never cross, type no solution."}]);
+
+SID='p82b';
+const sp=(n,e1,e2,sol,g,hint)=>({n,wide:true,q:`<span style="display:inline-block;vertical-align:top">${T(e1)}<br>${T(e2)}</span> <span class="why">Graph both in your packet.</span>`,a:withGraph(lns(lab('Solution(s)',pin(sol,12))),g,'The graph appears when your answer is right.'),hint});
+add('systems','8.2','Graphing systems',`
+<ol class="order5 b" data-b="1">
+ <li><b>Identify</b> each equation: slope-intercept, HOY / VUX, or quadratic.</li>
+ <li><b>Graph the first</b> equation. <span class="why">Lines: start at b, then rise over run. Use a ruler!</span></li>
+ <li><b>Graph the second</b> on the same grid. <span class="why">Parabolas: vertex, then the pattern.</span></li>
+ <li><b>List the solutions</b>: where they cross. No crossing = <b>no solution</b>. Same graph = <b>infinitely many</b>.</li>
+</ol>
+${watch(`<div class="pt b" data-b="2">A. y = 2x + 1 and ${T('y = x^2 − 7')}</div>
+<div class="two" style="align-items:center"><div>
+${step(1,'Line: m = 2, b = 1','start at (0, 1), up 2, right 1',3)}${step(2,'Parabola: a = 1','vertex (0, −7), opens up',4)}${step(3,'Pattern from the vertex','(±1, −6) (±2, −3) (±3, 2)',5)}${step(4,'Where do they cross?','circle the points',6)}${res('(−2, −3) and (4, 9)',6)}</div>
+<div class="b" data-b="3" style="text-align:center">${graph({w:260,h:260,curves:[{f:x=>x*x-7},{f:x=>2*x+1,color:GR}],pts:[[0,-7],[-1,-6],[1,-6],[-2,-3],[2,-3],[-3,2],[3,2]],sols:[[-2,-3],[4,9]]})}</div></div>`)}
+${watch(`<div class="pt b" data-b="7">B. ${T('y = (x − 1)^2 − 4')} and y = −3</div>
+<div class="two" style="align-items:center"><div>
+${step(1,'Parabola','vertex (1, −4), a = 1, opens up',8)}${step(2,'y = −3 is a HOY','horizontal line through −3',9)}${res('(0, −3) and (2, −3)',10)}</div>
+<div class="b" data-b="7" style="text-align:center">${graph({w:240,h:240,curves:[{f:x=>(x-1)**2-4},{f:()=>-3,color:GR}],pts:[[1,-4],[-1,0],[3,0]],sols:[[0,-3],[2,-3]]})}</div></div>`)}
+${turn([
+ sp(1,'y = −(x − 1)^2 + 7','y = −x + 2','pts:(-1,3),(4,-2)',graph({w:250,h:250,curves:[{f:x=>-((x-1)**2)+7},{f:x=>-x+2,color:GR}],sols:[[-1,3],[4,-2]],hide:true}),
+  'Parabola: vertex (1, 7), opens down (over 1 down 1, over 2 down 4). Line: start at (0, 2), down 1, right 1.'),
+ sp(2,'y = x^2 − 4','y = x + 2','pts:(-2,0),(3,5)',graph({w:250,h:250,curves:[{f:x=>x*x-4},{f:x=>x+2,color:GR}],sols:[[-2,0],[3,5]],hide:true}),
+  'Parabola: vertex (0, −4), opens up. Line: start at (0, 2), up 1, right 1.'),
+ sp(3,'y = −x^2 + 5','y = 1','pts:(-2,1),(2,1)',graph({w:250,h:250,curves:[{f:x=>-x*x+5},{f:()=>1,color:GR}],sols:[[-2,1],[2,1]],hide:true}),
+  'Parabola: vertex (0, 5), opens down. y = 1 is a horizontal line (HOY).')])}`,[
+{s:"Lesson 8.2, continued. Graphing systems with mixed equations."},
+{b:1,s:"Here are the steps. One, identify what kind of equations you have. Two, graph the first one. Three, graph the second one on the same grid. Four, list the solutions, the points where they cross. If they never cross, there's no solution. If they're the exact same graph, there are infinitely many."},
+{b:2,s:"Example A. y equals 2 x plus 1, and y equals x squared minus 7."},
+{b:3,s:"Step 1. The line has slope 2 and y-intercept 1. Start at zero, 1, then go up 2 and right 1. Use a ruler!"},
+{b:4,s:"Step 2. The parabola has its vertex at zero, negative 7, and a equals 1, so it opens up."},
+{b:5,s:"Step 3. Use the pattern from the vertex. Over 1, up 1. Over 2, up 4. Over 3, up 9."},
+{b:6,s:"Step 4. Circle where they cross. The solutions are negative 2, negative 3, and 4, 9."},
+{b:7,s:"Example B. y equals x minus 1, squared, minus 4, and y equals negative 3."},
+{b:8,s:"Step 1. The parabola has its vertex at 1, negative 4, and opens up."},
+{b:9,s:"Step 2. y equals negative 3 is a HOY, a horizontal line through negative 3."},
+{b:10,s:"They cross at zero, negative 3, and 2, negative 3."},
+{s:"Your turn. Graph each system in your packet, then type the solutions as points, with a comma between them."}]);
+
+SID='sum';
+add('summary','★','Unit 8 summary',`
+<div class="two">
+ <div class="cmp exp b" data-b="1" style="text-align:left"><div class="ch1">Vertex form</div><p>${T('y = a(x − h)^2 + k')}<br><b>Vertex</b> = (h, k). h: <b>opposite</b> sign. k: <b>same</b> sign.<br>${T('y = −(x + 4)^2 + 1')} → vertex (−4, 1)</p></div>
+ <div class="cmp exp b" data-b="2" style="text-align:left"><div class="ch1">The a value</div><p><b>a +</b> → opens up → vertex is a <b>min</b><br><b>a −</b> → opens down → vertex is a <b>max</b> (reflected)</p></div>
+ <div class="cmp exp b" data-b="3" style="text-align:left"><div class="ch1">Reading a parabola</div><p><b>Axis of symmetry:</b> x = h<br><b>Increasing / decreasing:</b> read left to right; left or right of the vertex<br><b>Shifts:</b> h left/right, k up/down</p></div>
+ <div class="cmp exp b" data-b="4" style="text-align:left"><div class="ch1">Graphing</div><p>Vertex → axis → up or down → pattern<br>Over 1 up 1, over 2 up 4 (both sides)<br>Plot at least 5 points.</p></div>
+</div>
+<div class="box watch b" data-b="5"><div class="tag">Systems with quadratics</div>
+ <div class="order" style="background:none;border:0;padding:0">
+  <div><span class="on">1</span><b>Identify</b> each equation<br><span class="why">line, HOY / VUX, or parabola</span></div>
+  <div><span class="on">2</span><b>Graph both</b> on one grid<br><span class="why">use a ruler for lines</span></div>
+  <div><span class="on">3</span><b>Solutions</b> = where they cross<br><span class="why">write them as (x, y)</span></div></div>
+ <div class="note">0, 1, or 2 crossing points. No crossing = no solution.</div></div>`,[
+{s:"Here's a quick summary of Unit 8."},
+{b:1,s:"Vertex form is y equals a, times x minus h, squared, plus k. The vertex is h comma k. Use the opposite sign for h and the same sign for k."},
+{b:2,s:"If a is positive, it opens up and the vertex is a minimum. If a is negative, it opens down and the vertex is a maximum."},
+{b:3,s:"The axis of symmetry is x equals h. Read increasing and decreasing from left to right. h shifts the graph left or right, and k shifts it up or down."},
+{b:4,s:"To graph, plot the vertex, draw the axis, check which way it opens, then use the pattern: over 1 up 1, over 2 up 4."},
+{b:5,s:"For systems, identify each equation, graph both on one grid, and the solutions are where they cross."},
+{s:"That's Unit 8. Press Next to finish and send your score."}]);
+
+SID='done';
+add('finish','✓','Finish & send your score',`
+<p style="font-size:18px;margin-top:0">Nice work! Type your name, then copy your summary and send it to your teacher (email or Google Classroom).</p>
+<label style="display:block;font-weight:600;margin-bottom:4px" for="nm">Your name</label>
+<input id="nm" class="name" autocomplete="name">
+<table class="sum" id="sumT"></table>
+<div class="ctl"><button type="button" class="btn pri" id="copyB">Copy my summary</button><span class="fb" id="copyM" role="status"></span></div>
+<textarea class="copy" id="copyT" readonly aria-label="Summary text"></textarea>
+<p style="margin-top:18px"><button type="button" class="lnk" id="resetB">Start over (clear my answers)</button></p>`,[
+{s:"You made it to the end of Unit 8. Type your name, then press Copy my summary, and send it to your teacher."}]);
+
+/* ---------- state ---------- */
+const KEY='u8-quadratics-notes-v1';
+let st={p:{},v:{},seen:{},name:''};
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.p)st=Object.assign(st,s)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+
+/* ---------- checking ---------- */
+/* ---------- polynomial checking (no eval) ---------- */
+const SUPS={'⁰':0,'¹':1,'²':2,'³':3,'⁴':4,'⁵':5,'⁶':6,'⁷':7,'⁸':8,'⁹':9},VUL={'½':'(1/2)','⅓':'(1/3)','⅔':'(2/3)','¼':'(1/4)','¾':'(3/4)'};
+const clean=s=>String(s).replace(/[−–—]/g,'-').replace(/[×·•∙]/g,'*').replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]+/g,m=>'^'+[...m].map(c=>SUPS[c]).join('')).replace(/[½⅓⅔¼¾]/g,c=>VUL[c]).replace(/\s+/g,'').replace(/\[/g,'(').replace(/\]/g,')').toLowerCase();
+const pAdd=(a,b,s=1)=>{const r={...a};for(const k in b)r[k]=(r[k]||0)+s*b[k];return r};
+const mono=k=>{const m={};(k.match(/[a-z]\d+/g)||[]).forEach(t=>m[t[0]]=(m[t[0]]||0)+ +t.slice(1));return m};
+const keyOf=m=>Object.keys(m).sort().filter(v=>m[v]).map(v=>v+m[v]).join('');
+function pMul(a,b){const r={};for(const i in a)for(const j in b){const m=mono(i),n=mono(j);for(const v in n)m[v]=(m[v]||0)+n[v];const k=keyOf(m);r[k]=(r[k]||0)+a[i]*b[j]}return r}
+const live=p=>Object.keys(p).filter(k=>Math.abs(p[k])>1e-12);
+function pEq(a,b){const ks=new Set([...Object.keys(a),...Object.keys(b)]);for(const k of ks){const x=a[k]||0,y=b[k]||0;if(Math.abs(x-y)>1e-9*Math.max(1,Math.abs(y)))return false}return true}
+function pParse(str){const s=clean(str);let i=0;
+  function expr(){let v=term();while(s[i]==='+'||s[i]==='-'){const o=s[i++];v=pAdd(v,term(),o==='+'?1:-1)}return v}
+  function term(){let v=fac();for(;;){const c=s[i];
+    if(c==='*'){i++;v=pMul(v,fac())}
+    else if(c==='/'){i++;const d=fac(),ks=live(d);if(ks.length!==1||ks[0]!=='')throw 0;const r={};for(const k in v)r[k]=v[k]/d[''];v=r}
+    else if(c&&/[a-z0-9.(]/.test(c))v=pMul(v,fac());else return v}}
+  function fac(){if(s[i]==='-'){i++;const v=fac(),r={};for(const k in v)r[k]=-v[k];return r}if(s[i]==='+'){i++;return fac()}
+    let b=base();if(s[i]==='^'){i++;const m=s.slice(i).match(/^\d+/);if(!m||+m[0]>20)throw 0;i+=m[0].length;let r={'':1};for(let k=0;k<+m[0];k++)r=pMul(r,b);b=r}return b}
+  function base(){const c=s[i];if(c==='('){i++;const v=expr();if(s[i]!==')')throw 0;i++;return v}
+    if(c&&/[a-z]/.test(c)){i++;return {[c+'1']:1}}
+    const m=s.slice(i).match(/^\d*\.?\d+/);if(m){i+=m[0].length;return {'':+m[0]}}throw 0}
+  if(!s)throw 0;const v=expr();if(i<s.length)throw 0;return v}
+const READ="I couldn't read that. Type exponents with ^, like x^2 - 3x + 5.";
+function chkStd(g,e){let P;try{P=pParse(g)}catch(x){return READ}
+  if(!pEq(P,pParse(e)))return false;const s=clean(g);
+  if(/[(\[]/.test(g))return "That's equal, but multiply it all the way out (no parentheses).";
+  const terms=s.split(/(?<=[^\^*/])(?=[+-])/).filter(Boolean),seen=new Set(),degs=[];
+  for(const t of terms){const ks=live(pParse(t));if(!ks.length)continue;if(ks.length>1||seen.has(ks[0]))return 'Combine like terms.';seen.add(ks[0]);degs.push(Object.values(mono(ks[0])).reduce((a,b)=>a+b,0))}
+  for(let j=1;j<degs.length;j++)if(degs[j]>degs[j-1])return 'Right terms! Now put them in standard form: biggest exponent first.';
+  return true}
+function facParts(s){let depth=0,loose='',cur='';const gs=[];
+  for(let j=0;j<s.length;j++){const c=s[j];
+    if(c==='('){if(depth++===0){cur='';continue}}
+    else if(c===')'){if(--depth===0){const p=pParse(cur);let n=1;const m=s.slice(j+1).match(/^\^(\d+)/);if(m){n=+m[1];j+=m[0].length}for(let k=0;k<n;k++)gs.push(p);continue}}
+    if(depth>0)cur+=c;else loose+=c}
+  if(/[+-]/.test(loose.replace(/^[-+]/,'')))return null;
+  let m=loose.replace(/\*/g,'');if(m===''||m==='+')m='1';if(m==='-')m='-1';
+  let M=pParse(m);const G=[];for(const g of gs){if(live(g).length<=1)M=pMul(M,g);else G.push(g)}return {M,G}}
+function chkFac(g,e){let P;try{P=pParse(g)}catch(x){return READ}
+  if(!pEq(P,pParse(e)))return false;const f=facParts(clean(g)),t=facParts(clean(e));
+  if(!f||!f.G.length&&t.G.length)return 'That multiplies out right, but it isn\'t factored. It should be things multiplied together, like 2x(x + 3).';
+  const left=[...t.G];let ok=pEq(f.M,t.M)&&f.G.length===t.G.length;
+  if(ok)for(const g of f.G){const k=left.findIndex(h=>pEq(g,h));if(k<0){ok=false;break}left.splice(k,1)}
+  if(ok)return true;
+  if(f.G.length<t.G.length)return 'That multiplies out right, but you can factor it more.';
+  return 'That multiplies out right, but check your GCF: take out the biggest factor every term shares.'}
+function chkSet(g,e){const vals=t=>clean(String(t).replace(/\b(and|or)\b/gi,',').replace(/(\d)\s+(?=[-+−]?\d)/g,'$1,')).replace(/[a-z]+=/g,'').split(/[,;]/).filter(Boolean).map(x=>{const p=pParse(x);if(live(p).some(k=>k!==''))throw 0;return p['']||0});
+  let G;try{G=vals(g)}catch(x){return 'Type just the numbers with commas, like 3, -2. Fractions use /, like -7/2.'}
+  const E=vals(e),near=(a,b)=>Math.abs(a-b)<1e-9,uniq=a=>a.filter((x,i)=>a.findIndex(y=>near(x,y))===i),gu=uniq(G),eu=uniq(E);
+  const hit=gu.filter(x=>eu.some(y=>near(x,y))).length;
+  if(hit===eu.length&&gu.length===eu.length)return true;
+  if(hit===gu.length&&gu.length<eu.length)return `So far so good! There should be ${eu.length} answers (one for each factor).`;
+  return false}
+function chkPts(g,e){const pts=s=>{const out=[];const re=/\(([^(),]+),([^(),]+)\)/g;let m;const c=clean(s);while((m=re.exec(c))){const v=[m[1],m[2]].map(x=>{const p=pParse(x);if(live(p).some(k=>k!==''))throw 0;return p['']||0});out.push(v)}return out};
+  let G;try{G=pts(g)}catch(x){return 'Type each point in ( ), like (-2, -3), (4, 9).'}
+  if(!G.length)return 'Type each point in ( ), like (-2, -3), (4, 9).';
+  const E=pts(e),near=(a,b)=>Math.abs(a[0]-b[0])<1e-9&&Math.abs(a[1]-b[1])<1e-9,uniq=a=>a.filter((x,i)=>a.findIndex(y=>near(x,y))===i),gu=uniq(G),eu=uniq(E);
+  const hit=gu.filter(x=>eu.some(y=>near(x,y))).length;
+  if(hit===eu.length&&gu.length===eu.length)return true;
+  if(hit===gu.length&&gu.length<eu.length)return `So far so good! There should be ${eu.length} points.`;
+  if(G.some(p=>E.some(q=>Math.abs(p[0]-q[1])<1e-9&&Math.abs(p[1]-q[0])<1e-9)))return 'Check the order: x comes first, then y.';
+  return false}
+const norm=v=>String(v).replace(/[−–—]/g,'-').replace(/[\s,$]/g,'').toLowerCase();
+const isNum=v=>/^-?\d*\.?\d+$/.test(v);
+function right(el){el._why='';const g=el.value.trim();if(!g)return false;const a=el.dataset.a,m=a.match(/^(std|fac|set|pts):(.*)$/);
+  if(m){let r;try{r={std:chkStd,fac:chkFac,set:chkSet,pts:chkPts}[m[1]](g,m[2])}catch(x){r=false}
+    if(r===false&&m[1]!=='set'&&m[1]!=='pts'&&/[a-z]\d/i.test(g))r='Type exponents with ^ : x^2, not x2.';if(typeof r==='string'){el._why=r;return false}return !!r}
+  return a.split('|').some(x=>{const G=norm(g),A=norm(x);if(G===A||(isNum(G)&&isNum(A)&&Math.abs(+G-+A)<1e-9))return true;
+    try{const p=pParse(g),q=pParse(x);return live(p).every(k=>k==='')&&live(q).every(k=>k==='')&&pEq(p,q)}catch(e){return false}})}
+const pvUpd=i=>{const v=i.parentElement.querySelector('.pv');if(v)v.innerHTML=i.value.trim()?esc(i.value).replace(/\^(\d+)/g,'<sup>$1</sup>').replace(/\*/g,'·').replace(/-/g,'−'):''};
+function solved(pr,how){const id=pr.dataset.id,p=st.p[id]||(st.p[id]={t:0});
+  if(!p.done){p.done=how;p.first=p.t===0&&how==='ok'}
+  pr.classList.add('ok');pr.querySelector('.show').hidden=true;
+  pr.querySelectorAll('.keyonly').forEach(k=>k.classList.add('on'));save();score()}
+function check(pr){
+  const ins=[...pr.querySelectorAll('.in')],groups=[...pr.querySelectorAll('.chs')];
+  const id=pr.dataset.id,p=st.p[id]||(st.p[id]={t:0});
+  let all=true,blank=false;
+  ins.forEach(i=>{const r=right(i);if(!i.value.trim())blank=true;i.classList.toggle('good',r);i.classList.toggle('wrong',!r&&!!i.value.trim());if(!r)all=false});
+  groups.forEach(g=>{const s=g.querySelector('.ch.sel');if(!s){all=false;blank=true;return}const r=s.dataset.v===g.dataset.ok;s.classList.toggle('good',r);s.classList.toggle('wrong',!r);if(!r)all=false});
+  const fb=pr.querySelector('.fb');
+  if(all){fb.className='fb good';fb.textContent=p.done==='shown'?'✓ That matches.':['✓ Correct!','✓ Nice work!','✓ You got it!'][Math.floor(Math.random()*3)];solved(pr,'ok');return}
+  if(blank&&!ins.some(i=>i.value.trim())&&!groups.some(g=>g.querySelector('.sel'))){fb.className='fb bad';fb.textContent='Fill in your answer first.';return}
+  p.t++;save();
+  const why=ins.map(i=>i._why).filter(Boolean)[0];fb.className='fb bad';fb.textContent=why&&!blank?why+' Hint: '+pr.dataset.hint:(blank?'Some parts are still empty. ':'Not quite. ')+'Hint: '+pr.dataset.hint;
+  pr.classList.remove('shake');void pr.offsetWidth;pr.classList.add('shake');
+  if(p.t>=2)pr.querySelector('.show').hidden=false;
+}
+function showAns(pr){
+  pr.querySelectorAll('.in').forEach(i=>{i.value=i.dataset.show||i.dataset.a.split('|')[0];pvUpd(i);i.classList.add('good');i.classList.remove('wrong');st.v[pr.dataset.id+'#'+i.dataset.k]=i.value});
+  pr.querySelectorAll('.chs').forEach(g=>{g.querySelectorAll('.ch').forEach(c=>{c.classList.toggle('sel',c.dataset.v===g.dataset.ok);c.classList.toggle('good',c.dataset.v===g.dataset.ok);c.classList.remove('wrong')})});
+  const fb=pr.querySelector('.fb');fb.className='fb';fb.textContent='Here is the answer. Read the hint and see why: '+pr.dataset.hint;
+  solved(pr,'shown')}
+
+/* ---------- score ---------- */
+const allIds=[];
+function score(){const done=allIds.filter(id=>st.p[id]&&st.p[id].done).length;
+  document.getElementById('score').textContent=`Solved ${done} / ${allIds.length}`;renderNav()}
+
+/* ---------- narration ---------- */
+// Recorded narration lives in audio/<slide>-<n>.mp3; the browser voice is only a fallback.
+let idx=0,bi=0,playing=false,run=0,voice=null,audio=null,useTTS=false;
+const synth='speechSynthesis' in window?window.speechSynthesis:null;
+function pickVoice(){if(!synth)return;const vs=synth.getVoices().filter(v=>/^en/i.test(v.lang));
+  const pref=[/Natural/,/Google US English/,/Samantha/,/Aria/,/Jenny/,/en-US/];
+  for(const p of pref){const v=vs.find(v=>p.test(v.name)||p.test(v.lang));if(v){voice=v;return}}voice=vs[0]||null}
+if(synth){pickVoice();synth.onvoiceschanged=pickVoice}
+const cap=document.getElementById('cap'),playB=document.getElementById('playB'),barI=document.getElementById('barI');
+function reveal(n){document.querySelectorAll('#main .b').forEach(e=>{if(+e.dataset.b<=n)e.classList.remove('pend')});
+  const s=S[idx];st.seen[s.id]=Math.max(st.seen[s.id]||0,n);save()}
+/* follow-along: light up the step being read, and the word being said */
+let hlEls=[],raf=0,words=[],wordAt=[];
+function clearHL(){hlEls.forEach(e=>e.classList.remove('hl'));hlEls=[];cancelAnimationFrame(raf)}
+function targetFor(s,i){const b=s.beats[i];
+  if(b.b)return [...document.querySelectorAll(`#main .b[data-b="${b.b}"]`)];
+  let last=0;for(let j=0;j<i;j++)if(s.beats[j].b)last=s.beats[j].b;
+  if(/notes packet/i.test(b.s)){const k=document.querySelector('#main .packet');if(k)return [k]}
+  if(/your turn|try problem|try it|now you/i.test(b.s)){const ref=last&&document.querySelector(`#main .b[data-b="${last}"]`);
+    const turns=[...document.querySelectorAll('#main .box.turn')];
+    const t=turns.find(t=>!ref||ref.compareDocumentPosition(t)&Node.DOCUMENT_POSITION_FOLLOWING)||turns[turns.length-1];if(t)return [t]}
+  if(last)return [...document.querySelectorAll(`#main .b[data-b="${last}"]`)];
+  if(i===0){const h=document.querySelector('#main .sh');return h?[h]:[]}
+  return []}
+function setCap(text){cap.innerHTML='';const line=document.createElement('span');cap.append(line);words=[];wordAt=[];let pos=0,tot=0;const w=[];
+  text.split(/(\s+)/).forEach(tok=>{if(!tok)return;if(/^\s+$/.test(tok)){line.append(tok);pos+=tok.length;return}
+    const sp=document.createElement('span');sp.className='w';sp.textContent=tok;line.append(sp);
+    // time weight: letters, plus a pause after punctuation
+    const wt=tok.replace(/[^\w]/g,'').length+2+(/[.!?]$/.test(tok)?5:/[,;:]$/.test(tok)?2:0);
+    words.push({el:sp,start:pos});w.push(wt);tot+=wt;pos+=tok.length});
+  let acc=0;w.forEach(x=>{wordAt.push(acc/tot);acc+=x})}
+function markWord(k){words.forEach((w,i)=>{w.el.classList.toggle('said',i<k);w.el.classList.toggle('now',i===k)})}
+function markChar(c){let k=0;for(let i=0;i<words.length;i++)if(words[i].start<=c)k=i;markWord(k)}
+function followAudio(a){cancelAnimationFrame(raf);const tick=()=>{if(a!==audio)return;
+  if(a.duration&&isFinite(a.duration)){const lead=.08,f=Math.min(1,Math.max(0,(a.currentTime/a.duration-lead)/(1-2*lead)));
+    let k=0;for(let i=0;i<wordAt.length;i++)if(wordAt[i]<=f)k=i;markWord(k)}
+  if(!a.paused&&!a.ended)raf=requestAnimationFrame(tick)};raf=requestAnimationFrame(tick)}
+function setBar(){const s=S[idx];barI.style.width=(Math.min(bi,s.beats.length)/s.beats.length*100)+'%'}
+function maxB(){return Math.max(0,...[...document.querySelectorAll('#main .b')].map(e=>+e.dataset.b))}
+function showBeat(){const s=S[idx],b=s.beats[bi];if(!b)return;
+  let need=0;for(let i=0;i<=bi;i++)if(s.beats[i].b)need=Math.max(need,s.beats[i].b);reveal(need);
+  setCap(b.s);setBar();
+  clearHL();hlEls=targetFor(s,bi);hlEls.forEach(e=>e.classList.add('hl'));
+  // only follow along if the step is off screen and the student isn't typing
+  const el=hlEls[0];
+  if(el&&!document.activeElement?.closest('input,textarea,select')){const r=el.getBoundingClientRect(),bottom=innerHeight-160;
+    if(r.top<0||r.bottom>bottom)el.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}}
+const rate=()=>+document.getElementById('spd').value;
+/* practice: after a Your Turn line, stop and give students time to work */
+const PRACTICE_SAY="The video is paused so you can practice. Work each problem in your notes packet first. Then type your answers into the computer and press Check to see if you're right. When you're finished, press Keep going.";
+let practiceOn=false;
+function isPractice(s,i){return /your turn|try problem|try it|now you/i.test(s.beats[i].s)&&!!document.querySelector('#main .box.turn')}
+function clearPractice(){practiceOn=false;document.querySelectorAll('#main .ppause').forEach(e=>e.remove())}
+function practicePause(my){practiceOn=true;
+  const box=hlEls.map(e=>e.closest('.box.turn')||e).find(e=>e.matches('.box.turn'))||document.querySelector('#main .box.turn');
+  document.querySelectorAll('#main .ppause').forEach(e=>e.remove());
+  const d=document.createElement('div');d.className='ppause';d.setAttribute('role','status');
+  d.innerHTML=`<span class="pi" aria-hidden="true">⏸</span><div><b>Practice time. The video is paused.</b><ol><li>Work each problem in your <b>notes packet</b>.</li><li>Type your answers here and press <b>Check</b> to see if you're right.</li></ol></div><button type="button" class="btn pri">Keep going ▶</button>`;
+  d.querySelector('button').onclick=keepGoing;
+  const tag=box&&box.querySelector(':scope>.tag');if(tag)tag.after(d);else if(box)box.prepend(d);
+  if(box&&!document.activeElement?.closest('input,textarea,select'))box.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+  setCap(PRACTICE_SAY);
+  playClip(my,'audio/practice.mp3',PRACTICE_SAY,()=>{if(my!==run)return;playing=false;run++;setPlay();
+    cap.textContent='⏸ Paused for practice. Work the problems in your packet, type your answers, and press Check. Then press Keep going.'})}
+function keepGoing(){clearPractice();if(bi>=S[idx].beats.length){if(idx<S.length-1){go(idx+1);play()}}else play()}
+// pause between sentences: longer after a new step appears, so students can look and write it down
+const PAUSE=1100,STEP_PAUSE=2200;
+function next(my){if(my!==run||!playing)return;if(isPractice(S[idx],bi)){bi++;setBar();return practicePause(my)}const shown=S[idx].beats[bi]?.b;bi++;
+  setTimeout(()=>{if(my===run&&playing)speak()},(shown?STEP_PAUSE:PAUSE)/rate())}
+function speakTTS(my,text,done=()=>next(my)){if(!synth){playing=false;setPlay();cap.textContent='Sound is not available here. Use ⏭ to step through and read along.';return}
+  const u=new SpeechSynthesisUtterance(text);u.rate=rate()*.95;if(voice)u.voice=voice;u.lang='en-US';
+  u.onboundary=e=>{if(my===run&&e.name!=='sentence')markChar(e.charIndex)};u.onend=()=>{markWord(words.length);done()};u.onerror=()=>{if(my===run){playing=false;setPlay()}};synth.speak(u)}
+function speak(){const s=S[idx];if(bi>=s.beats.length){stop();clearHL();bi=s.beats.length;setBar();reveal(maxB());cap.textContent='Done. Try Your Turn, or press Next.';return}
+  showBeat();
+  const my=++run;playClip(my,`audio/${s.id}-${bi}.mp3`,s.beats[bi].s,()=>next(my))}
+function playClip(my,url,text,done){
+  if(useTTS)return speakTTS(my,text,done);
+  const a=audio=new Audio(url);a.playbackRate=rate();
+  a.onplaying=()=>followAudio(a);
+  a.onended=()=>{markWord(words.length);done()};
+  a.onerror=()=>{if(my!==run)return;useTTS=true;speakTTS(my,text,done)};
+  a.play().catch(()=>{if(my===run&&playing&&a.error){useTTS=true;speakTTS(my,text,done)}})}
+function setPlay(){playB.textContent=playing?'❚❚':'▶';playB.setAttribute('aria-label',playing?'Pause narration':'Play narration')}
+function play(){if(bi>=S[idx].beats.length)bi=0;playing=true;setPlay();if(synth)synth.cancel();speak()}
+function stop(){playing=false;run++;cancelAnimationFrame(raf);if(audio){audio.onended=audio.onerror=audio.onplaying=null;audio.pause();audio=null}if(synth)synth.cancel();setPlay()}
+playB.onclick=()=>playing?stop():practiceOn?keepGoing():play();
+document.getElementById('nextB').onclick=()=>{const was=playing;stop();clearPractice();bi=Math.min(bi+(cap.dataset.started?1:0),S[idx].beats.length);cap.dataset.started=1;if(was){play()}else if(bi<S[idx].beats.length)showBeat();else speak()};
+document.getElementById('prevB').onclick=()=>{const was=playing;stop();clearPractice();bi=Math.max(0,bi-1);cap.dataset.started=1;if(was)play();else showBeat()};
+document.getElementById('allB').onclick=()=>{stop();clearHL();clearPractice();reveal(maxB());bi=S[idx].beats.length;setBar();cap.textContent='All steps shown. Press ▶ to hear it from the start.'};
+document.getElementById('spd').onchange=()=>{if(audio)audio.playbackRate=rate();else if(playing&&!practiceOn){stop();play()}};
+
+/* ---------- render ---------- */
+const main=document.getElementById('main'),nav=document.getElementById('nav');
+S.forEach(s=>{const tmp=document.createElement('div');tmp.innerHTML=s.html;tmp.querySelectorAll('.prob').forEach(p=>allIds.push(p.dataset.id));s.ids=[...tmp.querySelectorAll('.prob')].map(p=>p.dataset.id)});
+function renderNav(){nav.innerHTML=S.map((s,i)=>{const done=s.ids.length&&s.ids.every(id=>st.p[id]&&st.p[id].done);
+  return `<button type="button" data-i="${i}" aria-current="${i===idx}">${NAV[s.id]}${done?'<span class="dot" aria-label="done"></span>':''}</button>`}).join('');
+  const cur=nav.querySelector('[aria-current=true]');if(cur){const l=cur.offsetLeft-nav.offsetLeft;if(l<nav.scrollLeft||l+cur.offsetWidth>nav.scrollLeft+nav.clientWidth)nav.scrollLeft=l-16}}
+nav.onclick=e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)};
+function go(i,push=true){stop();clearHL();practiceOn=false;idx=Math.max(0,Math.min(S.length-1,i));bi=0;delete cap.dataset.started;const s=S[idx];
+  main.innerHTML=`<div class="slide"><div class="sh"><span class="code">${s.code}</span><h2>${s.title}</h2></div>${s.html}
+   <div class="pager"><button type="button" class="btn" id="pv" ${idx?'':'disabled'}>← Back</button><button type="button" class="btn pri" id="nx" ${idx<S.length-1?'':'disabled'}>Next →</button></div></div>`;
+  const seen=st.seen[s.id]||0;main.querySelectorAll('.b').forEach(e=>{if(+e.dataset.b>seen)e.classList.add('pend')});
+  // restore answers
+  main.querySelectorAll('.prob').forEach(pr=>{const id=pr.dataset.id;pr.querySelectorAll('.in').forEach((inEl,k)=>{inEl.dataset.k=k;const v=st.v[id+'#'+k];if(v!=null)inEl.value=v;pvUpd(inEl)});
+    pr.querySelectorAll('.chs').forEach((g,k)=>{const v=st.v[id+'@'+k];if(v!=null)g.querySelectorAll('.ch').forEach(c=>c.classList.toggle('sel',c.dataset.v===v))});
+    const p=st.p[id];if(p&&p.done){pr.classList.add('ok');pr.querySelectorAll('.in').forEach(i=>i.classList.add('good'));pr.querySelectorAll('.ch.sel').forEach(c=>c.classList.add('good'));pr.querySelectorAll('.keyonly').forEach(k=>k.classList.add('on'));const fb=pr.querySelector('.fb');fb.className='fb good';fb.textContent=p.done==='shown'?'Answer shown':'✓ Correct!'}
+    else if(p&&p.t>=2)pr.querySelector('.show').hidden=false});
+  document.getElementById('pv').onclick=()=>go(idx-1);document.getElementById('nx').onclick=()=>go(idx+1);
+  cap.textContent=s.beats.length?'Press ▶ to hear this page read to you.':'';setBar();
+  if(s.id==='finish')finish();
+  if(typeof wbDraw==='function'&&document.getElementById('wbP').classList.contains('open'))wbDraw();
+  if(push){try{history.replaceState(null,'','#'+s.id)}catch(e){}}
+  window.scrollTo(0,0);renderNav()}
+
+main.addEventListener('click',e=>{
+  const mb=e.target.closest('.moreB');if(mb){const l=mb.nextElementSibling,open=l.hidden;l.hidden=!open;mb.setAttribute('aria-expanded',open);
+    mb.textContent=open?'➖ Hide extra examples':`➕ Need more examples? Show ${l.querySelectorAll('.mex').length} more`;if(open&&playing)stop();return}
+  const nx=e.target.closest('.nxs,.alls');if(nx){const ex=nx.closest('.mex'),hid=[...ex.querySelectorAll('.mstep[hidden]')];
+    (nx.classList.contains('alls')?hid:hid.slice(0,1)).forEach(h=>h.hidden=false);
+    if(ex.querySelectorAll('.mstep[hidden]').length===0)ex.querySelector('.ctl').hidden=true;return}
+  const pr=e.target.closest('.prob');if(!pr)return;
+  if(e.target.closest('.chk'))return check(pr);
+  if(e.target.closest('.show'))return showAns(pr);
+  const c=e.target.closest('.ch');if(c){const g=c.closest('.chs');g.querySelectorAll('.ch').forEach(x=>x.classList.remove('sel','good','wrong'));c.classList.add('sel');
+    const k=[...pr.querySelectorAll('.chs')].indexOf(g);st.v[pr.dataset.id+'@'+k]=c.dataset.v;save();
+    if(!pr.querySelector('.in')&&[...pr.querySelectorAll('.chs')].every(g=>g.querySelector('.sel')))check(pr)}});
+main.addEventListener('input',e=>{const i=e.target.closest('.in');if(!i)return;const pr=i.closest('.prob');i.classList.remove('good','wrong');pvUpd(i);st.v[pr.dataset.id+'#'+i.dataset.k]=i.value;save()});
+main.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.closest('.in')){const pr=e.target.closest('.prob');check(pr)}});
+
+/* ---------- finish page ---------- */
+function summaryText(){const lines=[`Unit 8 Graphing Quadratics: narrated notes`,`Name: ${st.name||'(no name)'}`];let tot=0,tf=0,ts=0;
+  S.forEach(s=>{if(!s.ids.length)return;const d=s.ids.filter(id=>st.p[id]&&st.p[id].done==='ok').length,f=s.ids.filter(id=>st.p[id]&&st.p[id].first).length,sh=s.ids.filter(id=>st.p[id]&&st.p[id].done==='shown').length;
+    tot+=d;tf+=f;ts+=sh;lines.push(`${s.code} ${s.title}: ${d}/${s.ids.length} solved (${f} first try${sh?`, ${sh} answer shown`:''})`)});
+  lines.splice(2,0,`Total: ${tot}/${allIds.length} solved, ${tf} on the first try, ${ts} answers shown`);return lines.join('\n')}
+function finish(){const nm=document.getElementById('nm');nm.value=st.name||'';
+  const draw=()=>{const t=document.getElementById('sumT');
+    t.innerHTML='<tr><th>Lesson</th><th>Solved</th><th>First try</th></tr>'+S.filter(s=>s.ids.length).map(s=>{const d=s.ids.filter(id=>st.p[id]&&st.p[id].done==='ok').length,f=s.ids.filter(id=>st.p[id]&&st.p[id].first).length;
+      return `<tr><td>${s.code} ${s.title}</td><td>${d} / ${s.ids.length}</td><td>${f}</td></tr>`}).join('');
+    document.getElementById('copyT').value=summaryText()};
+  draw();nm.oninput=()=>{st.name=nm.value;save();draw()};
+  document.getElementById('copyB').onclick=()=>{const txt=summaryText(),m=document.getElementById('copyM');
+    const fall=()=>{const ta=document.getElementById('copyT');ta.focus();ta.select();m.className='fb';m.textContent='Select the text below and copy it.'};
+    try{navigator.clipboard.writeText(txt).then(()=>{m.className='fb good';m.textContent='✓ Copied! Paste it into an email or Google Classroom.'},fall)}catch(e){fall()}};
+  let arm=false;document.getElementById('resetB').onclick=e=>{if(!arm){arm=true;e.target.textContent='Tap again to erase all answers';return}
+    st={p:{},v:{},seen:{},name:''};save();score();go(0)}}
+
+
+/* ---------- tools: whiteboard + calculator ---------- */
+const dock=document.getElementById('dock'),wbB=document.getElementById('wbB'),calcB=document.getElementById('calcB');
+const panels={wb:[document.getElementById('wbP'),wbB],calc:[document.getElementById('calcP'),calcB]};
+function setPbh(){document.documentElement.style.setProperty('--pbh',document.querySelector('.player').offsetHeight+'px')}
+new ResizeObserver(setPbh).observe(document.querySelector('.player'));
+function toggle(k,on){const [p,b]=panels[k];on=on??!p.classList.contains('open');p.classList.toggle('open',on);b.setAttribute('aria-pressed',on);
+  document.body.classList.toggle('docked',Object.values(panels).some(([q])=>q.classList.contains('open')));
+  if(k==='wb'&&on)requestAnimationFrame(wbSize);if(k==='calc'&&on)document.getElementById('cdisp').focus({preventScroll:true})}
+wbB.onclick=()=>toggle('wb');calcB.onclick=()=>toggle('calc');
+dock.addEventListener('click',e=>{const c=e.target.closest('[data-close]');if(c)toggle(c.dataset.close,false)});
+
+// whiteboard: strokes kept per lesson page while the page is open
+const wb=document.getElementById('wb'),wctx=wb.getContext('2d'),wbWrap=document.getElementById('wbWrap');
+const boards={};let col='#1d1d1f',erasing=false,cur=null;
+const strokes=()=>boards[S[idx].id]||(boards[S[idx].id]=[]);
+function wbSize(){const r=wbWrap.getBoundingClientRect(),d=devicePixelRatio||1;if(!r.width)return;wb.width=r.width*d;wb.height=r.height*d;wctx.setTransform(d,0,0,d,0,0);wbDraw()}
+new ResizeObserver(wbSize).observe(wbWrap);
+function line(s){if(!s.p.length)return;wctx.globalCompositeOperation=s.e?'destination-out':'source-over';wctx.strokeStyle=s.c;wctx.lineWidth=s.e?22:3;wctx.lineCap=wctx.lineJoin='round';
+  wctx.beginPath();wctx.moveTo(s.p[0][0],s.p[0][1]);for(const [x,y] of s.p)wctx.lineTo(x,y);if(s.p.length===1)wctx.lineTo(s.p[0][0]+.1,s.p[0][1]);wctx.stroke()}
+function wbDraw(){wctx.clearRect(0,0,wb.width,wb.height);strokes().forEach(line);wctx.globalCompositeOperation='source-over'}
+const pt=e=>{const r=wb.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+wb.addEventListener('pointerdown',e=>{wb.setPointerCapture(e.pointerId);cur={c:col,e:erasing,p:[pt(e)]};strokes().push(cur);line(cur)});
+wb.addEventListener('pointermove',e=>{if(!cur)return;cur.p.push(pt(e));const n=cur.p.length;line({...cur,p:cur.p.slice(n-2)})});
+const endStroke=()=>{cur=null;wctx.globalCompositeOperation='source-over'};
+wb.addEventListener('pointerup',endStroke);wb.addEventListener('pointercancel',endStroke);
+document.getElementById('wbP').addEventListener('click',e=>{const sw=e.target.closest('[data-col]'),er=e.target.closest('[data-tool]');
+  if(sw||er){document.querySelectorAll('#wbP [data-col],#wbP [data-tool]').forEach(b=>b.classList.remove('on'));(sw||er).classList.add('on');erasing=!!er;if(sw)col=sw.dataset.col}});
+document.getElementById('wbUndo').onclick=()=>{strokes().pop();wbDraw()};
+let clearArm=0;document.getElementById('wbClear').onclick=e=>{if(Date.now()-clearArm>2500){clearArm=Date.now();e.target.textContent='Sure?';setTimeout(()=>e.target.textContent='Clear',2500);return}
+  boards[S[idx].id]=[];wbDraw();e.target.textContent='Clear';clearArm=0};
+document.getElementById('wbGrid').onclick=e=>{const on=wbWrap.classList.toggle('grid');e.target.setAttribute('aria-pressed',on);e.target.classList.toggle('on',on)};
+
+// calculator: own parser (no eval); supports + − × ÷ ^ √ ( ) and 500(1.04)^10 style
+const KEYS=[['C','clr','fn'],['(','(',''],[')',')',''],['⌫','bk','fn'],['x²','^2','fn'],['xʸ','^','op'],['√','√(','op'],['÷','÷','op'],
+ ['7','7'],['8','8'],['9','9'],['×','×','op'],['4','4'],['5','5'],['6','6'],['−','−','op'],['1','1'],['2','2'],['3','3'],['+','+','op'],['0','0'],['.','.'],['(−)','-','fn'],['=','=','eq']];
+const ck=document.getElementById('ckeys'),cexp=document.getElementById('cexp'),cres=document.getElementById('cres');
+ck.innerHTML=KEYS.map(([t,v,c])=>`<button type="button" class="${c||''}" data-v="${v}" aria-label="${{'⌫':'Backspace','√':'Square root','xʸ':'Power','x²':'Squared','(−)':'Negative'}[t]||t}">${t}</button>`).join('');
+let ex='',done=false,last=null;
+function calcEval(str){const t=str.replace(/×/g,'*').replace(/÷/g,'/').replace(/−/g,'-').match(/\d*\.?\d+|[-+*/^()√]/g)||[];let i=0;
+  const peek=()=>t[i],take=()=>t[i++];
+  function expr(){let v=term();while(peek()==='+'||peek()==='-'){const o=take(),w=term();v=o==='+'?v+w:v-w}return v}
+  function term(){let v=unary();for(;;){const p=peek();if(p==='*'||p==='/'){take();const w=unary();v=p==='*'?v*w:v/w}
+    else if(p==='('||p==='√'||(p&&/\d|\./.test(p[0])))v*=unary();else return v}}
+  function unary(){if(peek()==='-'){take();return -unary()}if(peek()==='+'){take();return unary()}return power()}
+  function power(){const b=prim();if(peek()==='^'){take();return b**unary()}return b}
+  function prim(){const p=take();if(p===undefined)throw 0;if(p==='('){const v=expr();if(peek()===')')take();return v}
+    if(p==='√'){const v=prim();return Math.sqrt(v)}if(/\d|\./.test(p[0]))return parseFloat(p);throw 0}
+  const v=expr();if(i<t.length)throw 0;return v}
+const fmt=v=>{if(!isFinite(v))return 'Error';const s=Math.abs(v)>=1e12||(Math.abs(v)<1e-7&&v)?v.toExponential(6):String(+v.toPrecision(12));return s.replace('-','−')};
+function cshow(){cexp.textContent=ex;if(!done){try{cres.textContent=ex?fmt(calcEval(ex)):'0'}catch(e){}}}
+function cpress(v){
+  if(v==='clr'){ex='';done=false;cres.textContent='0';return cshow()}
+  if(v==='bk'){if(done){done=false}ex=ex.slice(0,-1);return cshow()}
+  if(v==='='){if(!ex)return;try{last=calcEval(ex);cres.textContent=fmt(last);cexp.textContent=ex+' =';done=true}catch(e){cres.textContent='Check your typing';done=true}return}
+  if(done){done=false;ex=/^[+×÷^−]|^\^2$/.test(v)&&last!=null&&isFinite(last)?fmt(last).replace('−','-'):''}
+  ex+=v;cshow()}
+ck.onclick=e=>{const b=e.target.closest('button');if(b)cpress(b.dataset.v)};
+document.getElementById('calcP').addEventListener('keydown',e=>{if(e.target.closest('button')&&(e.key==='Enter'||e.key===' '))return;
+  const m={'*':'×','/':'÷','-':'−','Enter':'=','=':'=','Backspace':'bk','Escape':'clr','Delete':'clr'};const k=m[e.key]??e.key;
+  if(/^[\d.()+^]$/.test(k)||['×','÷','−','=','bk','clr'].includes(k)){e.preventDefault();cpress(k)}});
+window.NARRATION=S.map(s=>({id:s.id,beats:s.beats.map(b=>b.s)}));
+const start=S.findIndex(s=>'#'+s.id===location.hash);
+score();go(start<0?0:start,false);
+addEventListener('hashchange',()=>{const i=S.findIndex(s=>'#'+s.id===location.hash);if(i>=0&&i!==idx)go(i,false)});
+addEventListener('keydown',e=>{if(e.target.closest('input,textarea,select'))return;if(e.key==='ArrowRight')go(idx+1);if(e.key==='ArrowLeft')go(idx-1)});
+}
+</script>
+</body>
+</html>
