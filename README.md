@@ -7,3 +7,5 @@ A narrated, interactive version of the Unit 8 notes for students who missed clas
 - **Printable packet:** `packet/Unit8_Notes_Student.pdf`, built by `packet/build.js` (Node + Playwright). The answer key is built too but is not stored in this public repo.
 
 Lessons: 8.1 the parent function, vertex form, reading a parabola, graphing in vertex form · 8.2 solutions of a system, solving systems with a quadratic by graphing · Summary.
+
+At the end of every section the video stops and sends students to their practice packet (`audio/<section>-section.mp3`). At each quiz in the unit there is a stop page telling students to ask their teacher for the quiz.

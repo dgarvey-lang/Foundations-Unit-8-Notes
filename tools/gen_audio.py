@@ -6,7 +6,8 @@ k = Kokoro('kmodel/kokoro-v1.0.onnx', 'kmodel/voices-v1.0.bin')
 def fix(t):  # say the variable "a" as the letter, not the article
     return re.sub(r"(?<![A-Za-z'])a(?= times| is the starting| to the| squared| cubed| moves| has to|, times| is \d| x squared| c\b| is positive| is negative| equals| value| to see)", "ay", t)
 for sl in json.load(open(narr)):
-    for i, t in enumerate(sl['beats']):
+    clips = list(enumerate(sl['beats'])) + ([('section', sl['section'])] if sl.get('section') else [])  # end-of-section message
+    for i, t in clips:
         out = f"{outdir}/{sl['id']}-{i}.mp3"
         s, sr = k.create(fix(t), voice='af_heart', speed=float(os.environ.get('TTS_SPEED','0.88')), lang='en-us')
         sf.write('tmp.wav', s, sr)
