@@ -168,6 +168,10 @@ const updown = () => `<svg width="440" height="104" viewBox="0 0 440 104" font-f
   <text x="338" y="24">max</text><text x="282" y="60" text-anchor="end" fill="#2e7d32">Inc. ↗</text><text x="378" y="60" fill="#c62828">↘ Dec.</text></svg>`;
 
 // ---------- pages ----------
+// mascot: announces each quiz and test
+const MASCOT = `data:image/png;base64,${fs.readFileSync(path.join(__dirname, '..', 'mascot.png')).toString('base64')}`;
+const quiz = (code, name, kind = 'Quiz') => `<div class="quiz"><img src="${MASCOT}" alt=""><div class="bub"><div class="bt">${kind} time!</div><div class="bn">${code} &nbsp;${name}</div><div>Stop here. Ask your teacher for the ${kind.toLowerCase()}.</div><div class="by">– Larry the Linear Lemur</div></div></div>`;
+
 const pages = [];
 
 // Cover
@@ -197,6 +201,7 @@ pages.push(`
       <li>Plotted <b>5 points</b> before drawing</li>
       <li>Solutions written as <b>points (x, y)</b></li>
     </ul>
+    <div class="quiz mini"><img src="${MASCOT}" alt=""><div class="bub"><b>I'm Larry the Linear Lemur!</b><br>See me? It's quiz time!</div></div>
   </div>
 </div>
 <h3 class="cs">Unit 8 Cheat Sheet</h3>
@@ -492,6 +497,7 @@ ${header('8', 'Unit 8 Summary')}
     <p class="small center" style="margin-top:8px">0, 1, or 2 crossing points. No crossing = no solution.</p>
   </div>
 </div>
+${quiz('8.4', 'Unit 8 Quiz')}
 `);
 
 
@@ -508,7 +514,8 @@ const css = `
 * { box-sizing: border-box; }
 body { margin: 0; font-family: 'Lexend', sans-serif; color: #1d1d1f; font-size: 15.5px; line-height: 1.35; }
 .page { width: 8.5in; height: 11in; padding: 0.45in 0.55in 0.5in; position: relative; page-break-after: always; overflow: hidden; }
-.foot { position: absolute; bottom: 0.25in; left: 0.55in; right: 0.55in; display: flex; justify-content: space-between; font-size: 11.5px; color: #888; }
+.foot { position: absolute; bottom: 0.25in; left: 0.55in; right: 0.55in; display: flex; justify-content: space-between; font-size: 11.5px; color: #888; align-items: flex-end; }
+.foot span:last-child { font-size: 20px; line-height: 1; font-weight: 800; color: #1f3a5f; }
 sup { font-size: 0.68em; line-height: 0; }
 s { text-decoration-thickness: 1.5px; text-decoration-color: #c62828; }
 
@@ -641,7 +648,7 @@ h3 { color: #1f3a5f; font-size: 18.4px; margin: 0 0 8px; }
 table.toc { border-collapse: collapse; width: 100%; font-size: 14.9px; }
 table.toc td { padding: 4px 6px; border-bottom: 1px solid #e3e3e3; }
 table.toc td:first-child { font-weight: 700; color: #1f3a5f; width: 38px; }
-table.toc td:last-child { color: #888; text-align: right; white-space: nowrap; }
+table.toc td:last-child { color: #1f3a5f; font-weight: 700; font-size: 16.5px; text-align: right; white-space: nowrap; }
 table.toc tr.dim td { color: #999; }
 table.toc tr.star td { font-weight: 700; }
 ul.check { list-style: none; padding: 0; margin: 0; font-size: 15.5px; }
@@ -792,6 +799,18 @@ table.vocab.sm td:last-child { font-size: 14.4px; }
 .solrow { margin-top: 18px; font-size: 15.5px; }
 .solrow .ans { font-size: 21px; }
 ul.check li { margin-bottom: 3px; }
+.quiz { display: flex; align-items: center; justify-content: center; gap: 26px; margin-top: 14px; }
+.quiz img { width: 150px; height: auto; }
+.bub { position: relative; background: #fff; border: 3px solid #c8102e; border-radius: 18px; padding: 12px 22px; font-size: 17px; }
+.bub .bt { font-size: 32px; font-weight: 800; color: #c8102e; line-height: 1.15; }
+.bub .bn { font-size: 19px; font-weight: 700; margin: 2px 0; }
+.bub::before { content: ""; position: absolute; left: -11px; top: 50%; width: 16px; height: 16px; margin-top: -10px; background: #fff; border: solid #c8102e; border-width: 0 0 3px 3px; transform: rotate(45deg); }
+.sumgrid + .quiz { margin-top: 8px; }
+.sumgrid + .quiz img { width: 118px; }
+.bub .by { font-size: 14px; color: #555; margin-top: 3px; }
+.quiz.mini { gap: 18px; margin-top: 12px; }
+.quiz.mini img { width: 100px; }
+.quiz.mini .bub { padding: 8px 12px; font-size: 14.5px; }
 `;
 
 

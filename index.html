@@ -233,6 +233,15 @@ h3.sub{color:var(--navy);margin:18px 0 0;font-size:18px}
 .order5{margin:6px 0 10px;padding-left:24px;font-size:16.5px;line-height:1.55}
 .patbox{border:1.5px solid var(--line);border-radius:10px;padding:8px;text-align:center;background:var(--card)}
 .prob .ln .chs+.why{margin-left:6px}
+.larry{display:flex;align-items:center;justify-content:center;gap:26px;margin:6px 0 18px}
+.larry img{width:min(44%,250px);height:auto;flex:none;animation:mhop .7s ease-out}
+.bub{min-width:0;position:relative;background:var(--card);border:3px solid #c8102e;border-radius:22px;padding:18px 26px;display:flex;flex-direction:column;font-size:20px;font-weight:600}
+.bub .bt{font-size:clamp(25px,6vw,42px);line-height:1.1;font-weight:800;color:#c8102e}
+.bub:before{content:"";position:absolute;left:-12px;top:50%;width:18px;height:18px;margin-top:-11px;background:inherit;border:solid #c8102e;border-width:0 0 3px 3px;transform:rotate(45deg)}
+@media(max-width:600px){.larry{gap:18px}.bub{padding:12px 14px;font-size:16px}}
+@keyframes mhop{0%{transform:translateY(24px) rotate(-5deg);opacity:0}60%{transform:translateY(-10px) rotate(3deg);opacity:1}100%{transform:none}}
+@media(prefers-reduced-motion:reduce){.larry img{animation:none}}
+.bub .by{font-size:.8em;font-weight:500;color:var(--soft);margin-top:6px}
 </style>
 </head>
 <body>
@@ -628,9 +637,10 @@ add('summary','★','Unit 8 summary',`
 
 SID='quiz';
 add('quiz','8.4','Unit 8 Quiz',`
+<div class="larry"><img src="mascot.png" width="434" height="510" alt="Larry the Linear Lemur in a red PA jacket, holding up a calculator and a ruler"><div class="bub"><span class="bt">Quiz time!</span><span>Unit 8 Quiz</span><span class="by">– Larry the Linear Lemur</span></div></div>
 <div class="qstop b" data-b="1"><span class="pi" aria-hidden="true">✋</span><div><b>Stop here. Ask your teacher for the Unit 8 Quiz.</b><p>The quiz isn't on this page. Your teacher will give it to you.</p></div></div>
 <p class="b" data-b="2" style="font-size:18px">When you're done with the quiz, come back and press <b>Next</b> to finish and send your score.</p>`,[
-{s:"You've reached lesson 8.4, the Unit 8 Quiz."},
+{s:"Larry the Linear Lemur says, it's quiz time! You've reached lesson 8.4, the Unit 8 Quiz."},
 {b:1,s:"Stop here, and ask your teacher for the quiz."},
 {b:2,s:"When you're done with the quiz, come back and press Next to finish and send your score."}]);
 
